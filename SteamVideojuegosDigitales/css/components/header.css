@@ -1,34 +1,52 @@
 /*===== HEADER =====*/
 .header {
     width: 100%;
-    min-height: var(--header-height);
     background-color: var(--color-primary);
-    box-shadow: var(--shadow-small);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-medium);
 }
 
 .header__container {
     max-width: var(--container-width);
     min-height: var(--header-height);
     margin: 0 auto;
-    padding: var(--spacing-medium) var(--spacing-large);
+    padding: 0 var(--spacing-large);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--spacing-large);
 }
 
+/*===== LOGO =====*/
 .header__logo {
     display: flex;
     align-items: center;
+    gap: var(--spacing-small);
     flex-shrink: 0;
 }
 
+/* Regla de compatibilidad temporal para paginas con el logo antiguo. */
+/* Se elimina cuando todas las paginas usen el header nuevo. */
 .header__logo img {
     width: 150px;
     height: auto;
 }
 
+.header__logo .header__logo-image {
+    width: 36px;
+    height: 36px;
+}
+
+.header__logo-text {
+    color: var(--color-text-white);
+    font-size: var(--font-size-large);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/*===== NAVEGACION =====*/
 .header__nav {
+    flex: 1;
     display: flex;
     align-items: center;
 }
@@ -36,44 +54,127 @@
 .header__menu {
     display: flex;
     align-items: center;
-    gap: var(--spacing-medium);
+    gap: var(--spacing-small);
 }
 
 .header__link {
     display: block;
-    padding: var(--spacing-small);
-    color: var(--color-text);
-    font-size: var(--font-size-base);
-    font-weight: 700;
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-nav);
+    font-size: var(--font-size-menu);
+    font-weight: 500;
+    letter-spacing: 0.5px;
     transition: all var(--transition-fast);
 }
 
 .header__link:hover {
-    color: var(--color-secondary);
+    color: var(--color-text-white);
 }
 
+.header__link--active {
+    color: var(--color-text-white);
+    border-bottom-color: var(--color-accent);
+}
+
+/*===== ACCIONES =====*/
 .header__actions {
     display: flex;
     align-items: center;
     gap: var(--spacing-medium);
 }
 
+/*===== BOTON DEL CARRITO =====*/
 .header__cart {
-    color: var(--color-text);
-    font-size: var(--font-size-base);
-    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-small);
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: 2px;
+    background: var(--gradient-green);
+    color: var(--color-text-white);
+    font-size: var(--font-size-menu);
+    font-weight: 500;
 }
 
 .header__cart:hover {
-    color: var(--color-secondary);
+    background: var(--gradient-green-hover);
 }
 
+/* Icono del carrito dibujado solo con CSS: canasta, mango y dos ruedas. */
+.header__cart-icon {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 10px;
+    margin: 0 var(--spacing-xs) 0 var(--spacing-small);
+    border: 2px solid currentColor;
+    border-radius: 0 0 3px 3px;
+}
+
+.header__cart-icon::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -8px;
+    width: 6px;
+    height: 2px;
+    background-color: currentColor;
+}
+
+.header__cart-icon::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--border-radius-round);
+    background-color: currentColor;
+    box-shadow: 8px 0 0 currentColor;
+}
+
+.header__cart-count {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    text-align: center;
+}
+
+/*===== CUENTA =====*/
 .header__account {
     display: flex;
     align-items: center;
     gap: var(--spacing-small);
 }
 
+.header__account-link {
+    padding: 6px var(--spacing-medium);
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--color-text-nav);
+    font-size: var(--font-size-menu);
+    transition: all var(--transition-fast);
+}
+
+.header__account-link:hover {
+    color: var(--color-text-white);
+}
+
+.header__account-link--register {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.header__account-link--register:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+}
+
+/*===== PERFIL =====*/
 .header__profile {
     display: flex;
     align-items: center;
@@ -81,9 +182,16 @@
 }
 
 .header__avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 36px;
     height: 36px;
+    border: 2px solid var(--color-secondary);
     border-radius: var(--border-radius-round);
+    background-color: var(--color-button-secondary);
+    color: var(--color-text-white);
+    font-weight: 700;
     object-fit: cover;
 }
 
@@ -97,11 +205,12 @@
 @media (max-width: 900px) {
     .header__container {
         flex-wrap: wrap;
-        justify-content: center;
+        padding: var(--spacing-medium) var(--spacing-large);
     }
 
     .header__nav {
         order: 3;
+        flex: none;
         width: 100%;
         justify-content: center;
     }
@@ -114,33 +223,43 @@
 
 @media (max-width: 480px) {
     .header__container {
+        justify-content: center;
         padding: var(--spacing-medium);
         gap: var(--spacing-medium);
     }
 
-    .header__logo img {
-        width: 120px;
+    .header__logo-text {
+        font-size: var(--font-size-medium);
     }
 
-    .header__menu {
+    .header__actions {
         gap: var(--spacing-small);
     }
 
+    .header__cart-text {
+        display: none;
+    }
+
     .header__link {
+        padding: var(--spacing-small);
+        font-size: var(--font-size-small);
+    }
+
+    .header__account-link {
+        padding: 6px var(--spacing-small);
         font-size: var(--font-size-small);
     }
 }
 
 /*
-Estas clases que seran de utilidad cuando se incorpore JavaScript
+Clases utiles cuando se incorpore JavaScript:
 
-"header__account" Es el contenedor de inicio de sesion y registro 
-"header__profile" Es el contenedor del perfil
-"header__avatar" Es la imagen del usuario
-"header__username" Es el nombre del usuario
-"header__cart" Es el acceso al carrito
+"header__account" Contenedor de inicio de sesion y registro.
+"header__profile" Contenedor del perfil (usa el atributo hidden).
+"header__avatar" Avatar del usuario (muestra su inicial).
+"header__username" Nombre del usuario.
+"header__cart-count" Cantidad de productos (atributo data-cart-count).
 
-Cuando el usuario inicie sesion, JavaScript debera ocultar el contenedor header__account y mostrar header__profile.
-
-No se necesita crear dos encabezados diferentes.
+Cuando el usuario inicie sesion, JavaScript debera agregar el atributo hidden
+a header__account y quitarlo de header__profile.
 */

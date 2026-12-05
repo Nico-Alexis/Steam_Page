@@ -11,7 +11,7 @@
     <meta name="description" content="Consulta y organiza tu biblioteca personal de videojuegos.">
 
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
-        type="image/x-icon">
+        type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,32 +29,44 @@
 
         <div class="header__container">
 
-            <a href="../index.html" class="header__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
             </a>
 
             <nav class="header__nav" aria-label="Navegacion principal">
 
                 <ul class="header__menu">
-                    <li><a href="../index.html" class="header__link">Inicio</a></li>
-                    <li><a href="store.html" class="header__link">Tienda</a></li>
-                    <li><a href="library.html" class="header__link">Biblioteca</a></li>
-                    <li><a href="community.html" class="header__link">Comunidad</a></li>
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link header__link--active" aria-current="page">BIBLIOTECA</a></li>
                 </ul>
+
             </nav>
 
             <div class="header__actions">
-                <a href="cart.html" class="header__cart">Carrito</a>
+
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
+                </a>
+
                 <div class="header__account">
                     <a href="login.html" class="header__account-link">Iniciar sesion</a>
-                    <a href="register.html" class="header__account-link">Registrarse</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
                 </div>
 
-                <div class="header__profile" hidden>
-                    <a href="../pages/profile.html" class="header__username">Username</a>
-                </div>
+                <a href="profile.html" class="header__profile" hidden>
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
+
             </div>
+
         </div>
+
     </header>
 
 
@@ -90,7 +102,7 @@
                 <div class="library__statistics">
 
                     <span class="library__statistics-number">
-                        12
+                        6
                     </span>
 
                     <span class="library__statistics-label">
@@ -727,8 +739,9 @@
 
             <div class="footer__info">
 
-                <a href="../index.html" class="footer__logo">
-                    STEAM
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
                 </a>
 
                 <p class="footer__description">
@@ -737,23 +750,23 @@
 
             </div>
 
-
             <nav class="footer__nav" aria-label="Navegacion del pie de pagina">
 
                 <a href="../index.html" class="footer__link">Inicio</a>
 
                 <a href="store.html" class="footer__link">Tienda</a>
 
-                <a href="profile.html" class="footer__link">Mi perfil</a>
-
                 <a href="community.html" class="footer__link">Comunidad</a>
 
-                <a href="contact.html" class="footer__link">Contacto</a>
+                <a href="library.html" class="footer__link">Biblioteca</a>
+
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
 
             </nav>
 
         </div>
-
 
         <div class="footer__copyright">
 
@@ -767,4 +780,3 @@
 
 </body>
 </html>
-

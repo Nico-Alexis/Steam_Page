@@ -1,9 +1,9 @@
 /*===== FOOTER =====*/
 .footer {
     width: 100%;
-    background-color: var(--color-primary-dark);
-    border-top: 1px solid var(--border-color);
     margin-top: var(--spacing-xxl);
+    background-color: var(--color-primary);
+    border-top: 1px solid var(--border-color);
 }
 
 .footer__container {
@@ -12,14 +12,35 @@
     padding: var(--spacing-xl) var(--spacing-large);
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--spacing-large);
 }
 
+/*===== INFORMACION =====*/
+.footer__info {
+    max-width: 420px;
+}
+
 .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-small);
     color: var(--color-text-white);
     font-size: var(--font-size-large);
     font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Regla de compatibilidad temporal para paginas con el footer antiguo. */
+/* Se elimina cuando todas las paginas usen el footer nuevo. */
+.footer__logo img {
+    width: 140px;
+    height: auto;
+}
+
+.footer__logo .footer__logo-image {
+    width: 32px;
+    height: 32px;
 }
 
 .footer__description {
@@ -29,39 +50,57 @@
     font-size: var(--font-size-small);
 }
 
+/*===== NAVEGACION =====*/
 .footer__nav {
     display: flex;
-    gap: var(--spacing-large);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-small) var(--spacing-large);
 }
 
 .footer__link {
-    color: var(--color-text);
-    font-size: var(--font-size-small);
+    color: var(--color-text-nav);
+    font-size: var(--font-size-menu);
     transition: all var(--transition-fast);
 }
 
 .footer__link:hover {
-    color: var(--color-secondary);
+    color: var(--color-text-white);
 }
 
+/*===== COPYRIGHT Y NOTA ACADEMICA =====*/
 .footer__copyright {
     padding: var(--spacing-medium);
     border-top: 1px solid var(--border-color);
+    background-color: var(--color-primary-dark);
     color: var(--color-text-light);
     font-size: var(--font-size-small);
     text-align: center;
+}
+
+.footer__note {
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-xs);
 }
 
 /*===== RESPONSIVE =====*/
 @media (max-width: 768px) {
     .footer__container {
         flex-direction: column;
+        align-items: center;
         text-align: center;
     }
 
+    .footer__logo {
+        justify-content: center;
+    }
+
+    .footer__description {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
     .footer__nav {
-        flex-wrap: wrap;
         justify-content: center;
     }
 }
-

@@ -13,12 +13,19 @@
     --color-background-light: #171e27;
     --color-background-card: #1b2838;
     --color-background-hover: #25394f;
+    --color-background-secondary: var(--color-background-card);
+    --color-box: #16202d;
+    --color-box-light: #456783;
 
     /*===== COLORES DE TEXTO =====*/
     --color-text: #c7d5e0;
     --color-text-light: #8f98a0;
     --color-text-white: #ffffff;
     --color-text-dark: #171a21;
+    --color-text-nav: #b8b6b4;
+    --color-white: #ffffff;
+    --color-text-secondary: var(--color-text-light);
+    --color-text-muted: var(--color-text-light);
 
     /*===== COLORES DE ESTADO =====*/
     --color-success: #a4d007;
@@ -32,9 +39,15 @@
     --color-button-secondary: #324b61;
     --color-button-secondary-hover: #456783;
 
+    /*===== DEGRADADOS =====*/
+    --gradient-green: linear-gradient(to right, #75b022 5%, #588a1b 95%);
+    --gradient-green-hover: linear-gradient(to right, #8ed629 5%, #6aa621 95%);
+
     /*===== TIPOGRAFIA =====*/
     --font-family: "Roboto", Arial, sans-serif;
+    --font-size-xs: 0.6875rem;
     --font-size-small: 0.75rem;
+    --font-size-menu: 0.875rem;
     --font-size-base: 1rem;
     --font-size-medium: 1.125rem;
     --font-size-large: 1.5rem;
@@ -56,6 +69,8 @@
     --border-radius-round: 50%;
 
     --border-color: #2a475e;
+    --color-border: var(--border-color);
+    --color-primary-hover: var(--color-secondary);
 
     /*===== SOMBRAS =====*/
     --shadow-small: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -65,11 +80,10 @@
     /*===== TRANSICIONES =====*/
     --transition-fast: 0.2s ease;
     --transition-medium: 0.3s ease;
+    --transition-normal: var(--transition-medium);
     --transition-slow: 0.5s ease;
 
     /*===== DIMENSIONES =====*/
     --container-width: 1200px;
     --header-height: 80px;
 }
-
-

@@ -52,5 +52,9 @@ button, input, textarea, select {
     outline-color: var(--color-secondary);
 }
 
-
-
+/*===== ATRIBUTO HIDDEN =====*/
+/* Algunas clases usan display: flex y anulaban el atributo hidden. */
+/* Con !important el atributo hidden siempre oculta el elemento. */
+[hidden] {
+    display: none !important;
+}
