@@ -3,6 +3,7 @@
 .game-card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     overflow: hidden;
     background-color: var(--color-primary-light);
     border-radius: var(--border-radius-medium);
@@ -12,6 +13,13 @@
 .game-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-medium);
+}
+
+/* Enlace que envuelve la tarjeta completa (se usa en la pagina de inicio) */
+.game-card__link {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .game-card__image-container {
@@ -85,20 +93,27 @@
     padding: 5px 8px;
     background-color: var(--color-success);
     border-radius: var(--border-radius-small);
-    color: var(--color-white);
+    color: var(--color-text-dark);
     font-size: var(--font-size-small);
     font-weight: 700;
 }
 
+/* Bloque con precio anterior y precio actual, uno sobre otro */
+.game-card__prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
 .game-card__price-old {
-    margin-right: 5px;
     color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     text-decoration: line-through;
 }
 
 .game-card__price-current {
-    color: var(--color-text);
+    color: var(--color-success);
+    font-size: var(--font-size-medium);
     font-weight: 700;
 }
 
@@ -131,7 +146,19 @@
     font-weight: 700;
 }
 
-/* RESPONSIVE */
+/*===== MODIFICADORES =====*/
+
+/* Tarjeta de juego destacado: ocupa todo el ancho de su columna */
+.game-card--featured {
+    width: 100%;
+}
+
+/* Tarjeta de oferta: fondo mas oscuro para separarla de la seccion */
+.game-card--offer {
+    background-color: var(--color-box);
+}
+
+/*===== RESPONSIVE =====*/
 
 @media (max-width: 480px) {
     .game-card__content {
@@ -142,4 +169,3 @@
         flex-wrap: wrap;
     }
 }
-

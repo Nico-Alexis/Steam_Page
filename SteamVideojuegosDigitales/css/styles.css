@@ -9,6 +9,7 @@
 @import url("./components/navigation.css");
 @import url("./components/hero.css");
 @import url("./components/game-card.css");
+@import url("./components/featured.css");
 
 /*===== PAGES =====*/
 @import url("./pages/home.css");

@@ -47,89 +47,6 @@
     gap: var(--spacing-large);
 }
 
-/* GAME CARD */
-.home-game {
-    min-width: 0;
-    overflow: hidden;
-    background-color: var(--color-background-card);
-    border-radius: var(--border-radius-medium);
-    box-shadow: var(--shadow-small);
-    transition: all var(--transition-medium);
-}
-
-.home-game:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
-}
-
-.home-game__link {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.home-game__image {
-    width: 100%;
-    height: 145px;
-    object-fit: cover;
-    object-position: center;
-}
-
-.home-game__content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: var(--spacing-medium);
-}
-
-.home-game__title {
-    margin-bottom: var(--spacing-small);
-    color: var(--color-text-white);
-    font-size: var(--font-size-medium);
-    font-weight: 700;
-}
-
-.home-game__genre {
-    margin-bottom: var(--spacing-medium);
-    color: var(--color-text-light);
-    font-size: var(--font-size-small);
-}
-
-.home-game__price {
-    margin-top: auto;
-    color: var(--color-success);
-    font-size: var(--font-size-medium);
-    font-weight: 700;
-}
-
-/* OFFERS */
-.home-game__prices {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--spacing-small);
-    margin-top: auto;
-}
-
-.home-game__discount {
-    padding: var(--spacing-xs) var(--spacing-small);
-    border-radius: var(--border-radius-small);
-    background-color: var(--color-success);
-    color: var(--color-text-dark);
-    font-size: var(--font-size-small);
-    font-weight: 700;
-}
-
-.home-game__old-price {
-    color: var(--color-text-light);
-    font-size: var(--font-size-small);
-    text-decoration: line-through;
-}
-
-.home-game--offer .home-game__price {
-    color: var(--color-success);
-}
-
 /* BANNER */
 .home__banner {
     min-height: 280px;
@@ -205,4 +122,3 @@
         font-size: var(--font-size-large);
     }
 }
-
