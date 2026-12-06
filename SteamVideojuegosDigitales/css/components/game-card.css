@@ -158,6 +158,18 @@
     background-color: var(--color-box);
 }
 
+/* Titulo de dos lineas y pie de 44px: las tarjetas destacadas y las de */
+/* ofertas terminan con la misma altura aunque cambie el largo del texto. */
+.game-card--featured .game-card__title,
+.game-card--offer .game-card__title {
+    min-height: 3em;
+}
+
+.game-card--featured .game-card__footer,
+.game-card--offer .game-card__footer {
+    min-height: 44px;
+}
+
 /*===== RESPONSIVE =====*/
 
 @media (max-width: 480px) {

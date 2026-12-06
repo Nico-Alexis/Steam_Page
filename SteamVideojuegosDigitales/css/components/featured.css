@@ -1,7 +1,6 @@
 /*===== FEATURED (JUEGOS DESTACADOS CON FLECHAS) =====*/
 .featured {
     position: relative;
-    padding: 0 60px;
 }
 
 .featured__viewport {
@@ -16,15 +15,18 @@
 }
 
 /*===== FLECHAS =====*/
+/* Las flechas quedan sobre los bordes del grupo para que las tarjetas */
+/* tengan el mismo ancho que las tarjetas de la seccion de ofertas. */
+/* Se colocan en la parte alta para solaparse con la imagen y no con el texto. */
 .featured__arrow {
     position: absolute;
-    top: 50%;
+    top: 10px;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 44px;
     height: 96px;
-    margin-top: -48px;
     padding: 0;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-medium);
@@ -39,11 +41,11 @@
 }
 
 .featured__arrow--prev {
-    left: 0;
+    left: -22px;
 }
 
 .featured__arrow--next {
-    right: 0;
+    right: -22px;
 }
 
 /* Triangulo de la flecha dibujado con bordes y rotacion */
@@ -74,17 +76,11 @@
 }
 
 @media (max-width: 768px) {
-    .featured {
-        padding: 0;
-    }
-
     /* En pantallas pequenas las flechas se colocan sobre las imagenes */
     .featured__arrow {
         top: 60px;
-        z-index: 2;
         width: 36px;
         height: 72px;
-        margin-top: 0;
         background-color: rgba(14, 20, 27, 0.8);
     }
 
