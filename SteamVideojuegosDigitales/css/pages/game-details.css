@@ -120,6 +120,40 @@
     line-height: 1.5;
 }
 
+/* Datos rapidos del panel de compra: desarrollador, distribuidor, fecha */
+.game-details__facts {
+    display: grid;
+    gap: var(--spacing-small);
+    margin-bottom: var(--spacing-large);
+}
+
+.game-details__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-small);
+    padding-bottom: var(--spacing-small);
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--font-size-small);
+}
+
+.game-details__fact-label {
+    color: var(--color-text-secondary);
+}
+
+.game-details__fact-value {
+    color: var(--color-white);
+    font-weight: 500;
+    text-align: right;
+}
+
+.game-details__edition-tag {
+    margin-bottom: var(--spacing-small);
+    color: var(--color-secondary);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
 .game-details__price-container {
     display: flex;
     align-items: center;
@@ -138,7 +172,7 @@
     padding: 6px 10px;
     background-color: var(--color-success);
     border-radius: var(--border-radius-small);
-    color: var(--color-white);
+    color: var(--color-text-dark);
     font-size: var(--font-size-small);
     font-weight: 700;
 }
@@ -251,6 +285,113 @@
     font-weight: 500;
 }
 
+/*===== MAIN FEATURES =====*/
+
+.game-details__features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-medium);
+}
+
+.game-details__feature {
+    padding: var(--spacing-medium);
+    background-color: var(--color-primary-light);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--border-radius-small);
+}
+
+.game-details__feature-title {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+}
+
+.game-details__feature-text {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+}
+
+/*===== EDITION =====*/
+
+.game-details__edition {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-large);
+    align-items: start;
+}
+
+.game-details__edition-image {
+    width: 100%;
+    border-radius: var(--border-radius-medium);
+}
+
+.game-details__edition-intro {
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.game-details__edition-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-small);
+}
+
+.game-details__edition-item {
+    padding: 8px 12px;
+    background-color: var(--color-primary-light);
+    border-left: 3px solid var(--color-success);
+    border-radius: var(--border-radius-small);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+}
+
+/*===== SCREENSHOTS =====*/
+
+.game-details__screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-medium);
+}
+
+.game-details__screenshot {
+    overflow: hidden;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-primary-light);
+}
+
+.game-details__screenshot img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: var(--transition-normal);
+}
+
+.game-details__screenshot:hover img {
+    transform: scale(1.05);
+}
+
+/*===== ADDITIONAL INFORMATION =====*/
+
+.game-details__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    padding-left: var(--spacing-large);
+    list-style: disc;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Aviso de datos ficticios del proyecto academico */
+.game-details__note {
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-style: italic;
+}
+
 /*===== SYSTEM REQUIREMENTS =====*/
 
 .game-details__requirements {
@@ -300,6 +441,15 @@
         grid-template-columns: 1fr;
     }
 
+    .game-details__features,
+    .game-details__edition {
+        grid-template-columns: 1fr;
+    }
+
+    .game-details__screenshots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .game-details__purchase {
         max-width: 100%;
     }
@@ -312,6 +462,11 @@
 @media (max-width: 480px) {
     .game-details__title {
         font-size: var(--font-size-xl);
+    }
+
+    .game-details__screenshots,
+    .game-details__edition-list {
+        grid-template-columns: 1fr;
     }
 
     .game-details__data {

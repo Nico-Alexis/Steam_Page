@@ -15,8 +15,10 @@
     box-shadow: var(--shadow-medium);
 }
 
-/* Enlace que envuelve la tarjeta completa (se usa en la pagina de inicio) */
-.game-card__link {
+/* Envoltura de la tarjeta completa. Es un enlace (__link) cuando el juego */
+/* tiene pagina de detalles y un div (__body) cuando todavia no la tiene. */
+.game-card__link,
+.game-card__body {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -158,15 +160,22 @@
     background-color: var(--color-box);
 }
 
-/* Titulo de dos lineas y pie de 44px: las tarjetas destacadas y las de */
-/* ofertas terminan con la misma altura aunque cambie el largo del texto. */
+/* Tarjeta del catalogo de la tienda */
+.game-card--catalog {
+    width: 100%;
+}
+
+/* Titulo de dos lineas y pie de 44px: las tarjetas destacadas, de ofertas */
+/* y de catalogo terminan con la misma altura aunque cambie el texto. */
 .game-card--featured .game-card__title,
-.game-card--offer .game-card__title {
+.game-card--offer .game-card__title,
+.game-card--catalog .game-card__title {
     min-height: 3em;
 }
 
 .game-card--featured .game-card__footer,
-.game-card--offer .game-card__footer {
+.game-card--offer .game-card__footer,
+.game-card--catalog .game-card__footer {
     min-height: 44px;
 }
 

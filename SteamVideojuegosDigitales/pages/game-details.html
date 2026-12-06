@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Steam | Cyberpunk 2077</title>
+    <title>Steam | Grand Theft Auto VI: Ultimate Edition</title>
 
-    <meta name="description" content="Descubre Cyberpunk 2077, un RPG de mundo abierto ambientado en Night City.">
+    <meta name="description" content="Conoce Grand Theft Auto VI: Ultimate Edition, la nueva entrega de Rockstar Games ambientada en Vice City y el estado de Leonida.">
     <meta name="author" content="Steam">
     <meta name="robots" content="index, follow">
 
-    <meta property="og:title" content="Cyberpunk 2077">
-    <meta property="og:description" content="Explora Night City en Cyberpunk 2077.">
+    <meta property="og:title" content="Grand Theft Auto VI: Ultimate Edition">
+    <meta property="og:description" content="Jason y Lucia, Vice City y el estado de Leonida en la nueva entrega de Rockstar Games.">
+    <meta property="og:image" content="https://www.rockstargames.com/VI/_next/static/media/meta.0t8ty~nlmxq2s.jpg?JlKaxhkyL1Vt2oq-rwlYO">
     <meta property="og:type" content="product">
 
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
-        type="image/x-icon">
+        type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,44 +31,54 @@
     <!-- HEADER -->
 
     <header class="header">
+
         <div class="header__container">
 
-            <a href="../index.html" class="header__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
             </a>
 
-            <nav class="header__nav">
+            <nav class="header__nav" aria-label="Navegacion principal">
+
                 <ul class="header__menu">
-                    <li><a href="../index.html" class="header__link">Inicio</a></li>
-                    <li><a href="store.html" class="header__link">Tienda</a></li>
-                    <li><a href="community.html" class="header__link">Comunidad</a></li>
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link header__link--active" aria-current="page">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link">BIBLIOTECA</a></li>
                 </ul>
+
             </nav>
 
             <div class="header__actions">
 
-                <a href="cart.html" class="header__cart">
-                    Carrito
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
                 </a>
 
                 <div class="header__account">
-                    <a href="login.html" class="header__account-link">Iniciar sesión</a>
-                    <a href="register.html" class="header__account-link">Registrarse</a>
+                    <a href="login.html" class="header__account-link">Iniciar sesion</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
                 </div>
 
-                <div class="header__profile" hidden>
-                    <img src="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/avatars/ee/eea4b4e6a6f9a4b4f7f4f4f4f4f4f4f4f4f4f4f4.jpg"
-                    alt="Avatar del usuario" class="header__avatar">
-                    <a href="../pages/profile.html" class="header__username">Username</a>
-                </div>
+                <a href="profile.html" class="header__profile" hidden>
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
 
             </div>
+
         </div>
+
     </header>
+
 
     <!-- MAIN -->
 
     <main class="game-details">
+
         <div class="game-details__container">
 
             <!-- BREADCRUMB -->
@@ -76,17 +88,22 @@
                 <span>/</span>
                 <a href="store.html">Tienda</a>
                 <span>/</span>
-                <span>Cyberpunk 2077</span>
+                <span>Grand Theft Auto VI: Ultimate Edition</span>
             </nav>
+
 
             <!-- GAME HEADER -->
 
             <header class="game-details__header">
-                <h1 class="game-details__title">Cyberpunk 2077</h1>
+
+                <h1 class="game-details__title">Grand Theft Auto VI: Ultimate Edition</h1>
+
                 <p class="game-details__subtitle">
-                    Un RPG de mundo abierto ambientado en Night City.
+                    Vice City, el estado de Leonida y la historia de Jason y Lucia.
                 </p>
+
             </header>
+
 
             <!-- GAME MAIN -->
 
@@ -98,60 +115,78 @@
 
                     <div class="game-details__cover">
                         <img
-                            src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg"
-                            alt="Imagen principal de Cyberpunk 2077"
+                            src="../assets/images/games/gta6-thumbnail.jpg"
+                            alt="Imagen principal de Grand Theft Auto VI"
                             class="game-details__cover-image"
                         >
                     </div>
 
                     <div class="game-details__thumbnails">
-
-                        <button type="button" class="game-details__thumbnail game-details__thumbnail--active" aria-label="Imagen 1">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_0b7c7a2d3b4f4e5a6f7b8c9d0e1f2a3b4c5d6e7f.600x338.jpg"
-                            alt="Vista previa de Cyberpunk 2077">
+                        <button type="button" class="game-details__thumbnail game-details__thumbnail--active" aria-label="Ver captura 1" data-gallery-image="../assets/images/games/gta6-screenshot-01.jpg">
+                            <img src="../assets/images/games/gta6-thumbnail-01.jpg" alt="Miniatura de la captura 1 de Grand Theft Auto VI">
                         </button>
-
-                        <button type="button" class="game-details__thumbnail" aria-label="Imagen 2">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_1.jpg" alt="Escenario de Cyberpunk 2077">
+                        <button type="button" class="game-details__thumbnail" aria-label="Ver captura 2" data-gallery-image="../assets/images/games/gta6-screenshot-02.jpg">
+                            <img src="../assets/images/games/gta6-thumbnail-02.jpg" alt="Miniatura de la captura 2 de Grand Theft Auto VI">
                         </button>
-
-                        <button type="button" class="game-details__thumbnail" aria-label="Imagen 3">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_2.jpg" alt="Personajes de Cyberpunk 2077">
+                        <button type="button" class="game-details__thumbnail" aria-label="Ver captura 3" data-gallery-image="../assets/images/games/gta6-screenshot-03.jpg">
+                            <img src="../assets/images/games/gta6-thumbnail-03.jpg" alt="Miniatura de la captura 3 de Grand Theft Auto VI">
                         </button>
-
                     </div>
 
                 </section>
+
 
                 <!-- GAME PURCHASE -->
 
                 <aside class="game-details__purchase">
 
                     <img
-                        src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-                        alt="Portada de Cyberpunk 2077"
+                        src="../assets/images/games/gta6-card.jpg"
+                        alt="Portada de Grand Theft Auto VI: Ultimate Edition"
                         class="game-details__purchase-image"
                     >
 
+                    <p class="game-details__edition-tag">EDICIÓN DIGITAL ULTIMATE</p>
+
                     <p class="game-details__purchase-description">
-                        Cyberpunk 2077 es un RPG de acción y aventura de mundo abierto desarrollado por CD PROJEKT RED.
+                        Jason y Lucia se enfrentan a una conspiración criminal en Vice City y el estado de Leonida.
                     </p>
 
+                    <dl class="game-details__facts">
+
+                        <div class="game-details__fact">
+                            <dt class="game-details__fact-label">Desarrollador</dt>
+                            <dd class="game-details__fact-value">Rockstar Games</dd>
+                        </div>
+
+                        <div class="game-details__fact">
+                            <dt class="game-details__fact-label">Distribuidor</dt>
+                            <dd class="game-details__fact-value">Rockstar Games</dd>
+                        </div>
+
+                        <div class="game-details__fact">
+                            <dt class="game-details__fact-label">Lanzamiento</dt>
+                            <dd class="game-details__fact-value">19 nov 2026</dd>
+                        </div>
+
+                    </dl>
+
                     <div class="game-details__price-container">
-                        <span class="game-details__price">$59.99</span>
+                        <span class="game-details__price">$99.99</span>
                     </div>
 
-                    <button type="button" class="game-details__button" data-action="add-to-cart" data-game-id="1091500">
+                    <button type="button" class="game-details__button" data-action="add-to-cart" data-game-id="gta-vi-ultimate">
                         Agregar al carrito
                     </button>
 
-                    <button type="button" class="game-details__button game-details__button--secondary">
+                    <button type="button" class="game-details__button game-details__button--secondary" data-action="add-to-wishlist" data-game-id="gta-vi-ultimate">
                         Agregar a favoritos
                     </button>
 
                 </aside>
 
             </div>
+
 
             <!-- GAME INFORMATION -->
 
@@ -160,63 +195,108 @@
                 <!-- GAME DESCRIPTION -->
 
                 <section class="game-details__section">
+
                     <h2 class="game-details__section-title">Acerca de este videojuego</h2>
 
                     <div class="game-details__description">
+
                         <p>
-                            Cyberpunk 2077 es una aventura de rol de mundo abierto ambientada en Night City,
-                            una enorme ciudad futurista donde la tecnología y las modificaciones corporales forman parte de la vida cotidiana.
+                            Vice City, Estados Unidos. Jason y Lucia saben desde siempre que las cartas están en su contra.
+                            Cuando un golpe fácil sale mal, terminan en el lado más oscuro del lugar más soleado del país,
+                            en medio de una conspiración criminal que se extiende por todo el estado de Leonida.
                         </p>
 
                         <p>
-                            Juega como V, un mercenario que busca abrirse camino en una ciudad llena de oportunidades, conflictos y personajes únicos.
+                            Obligados a depender el uno del otro más que nunca, deberán abrirse camino si quieren salir con vida.
                         </p>
 
                         <p>
-                            Personaliza tu personaje, explora diferentes zonas de la ciudad y toma decisiones que influirán en el desarrollo de tu aventura.
+                            La Ultimate Edition incluye el juego y una mejora con vehículos, armas, ropa y lugares de personalización
+                            repartidos a lo largo de la historia de Jason y Lucia.
                         </p>
+
                     </div>
+
                 </section>
+
+
+                <!-- MAIN FEATURES -->
+
+                <section class="game-details__section">
+
+                    <h2 class="game-details__section-title">Características principales</h2>
+
+                    <div class="game-details__features">
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Dos protagonistas</h3>
+                            <p class="game-details__feature-text">Jason y Lucia, dos personajes que dependen el uno del otro para salir con vida.</p>
+                        </article>
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Vice City y Leonida</h3>
+                            <p class="game-details__feature-text">La historia transcurre en Vice City y se extiende por todo el estado de Leonida.</p>
+                        </article>
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Una conspiración criminal</h3>
+                            <p class="game-details__feature-text">Un golpe que parecía sencillo se complica y los arrastra a un entramado criminal.</p>
+                        </article>
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Un jugador</h3>
+                            <p class="game-details__feature-text">Experiencia pensada para un solo jugador.</p>
+                        </article>
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Edición Ultimate</h3>
+                            <p class="game-details__feature-text">Incluye el juego y la mejora Ultimate con vehículos, armas, ropa y lugares de personalización.</p>
+                        </article>
+                        <article class="game-details__feature">
+                            <h3 class="game-details__feature-title">Contenido a lo largo de la historia</h3>
+                            <p class="game-details__feature-text">Las novedades de la Ultimate Edition se reparten durante toda la historia de Jason y Lucia.</p>
+                        </article>
+                    </div>
+
+                </section>
+
 
                 <!-- GAME GENRES -->
 
                 <section class="game-details__section">
+
                     <h2 class="game-details__section-title">Géneros</h2>
 
                     <div class="game-details__tags">
-                        <span class="game-details__tag">RPG</span>
-                        <span class="game-details__tag">Mundo abierto</span>
                         <span class="game-details__tag">Acción</span>
-                        <span class="game-details__tag">Ciencia ficción</span>
+                        <span class="game-details__tag">Aventura</span>
                         <span class="game-details__tag">Un jugador</span>
                     </div>
+
                 </section>
+
 
                 <!-- GAME DATA -->
 
                 <section class="game-details__section">
+
                     <h2 class="game-details__section-title">Información del videojuego</h2>
 
                     <div class="game-details__data">
 
                         <div class="game-details__data-item">
                             <span class="game-details__data-label">Desarrollador</span>
-                            <span class="game-details__data-value">CD PROJEKT RED</span>
+                            <span class="game-details__data-value">Rockstar Games</span>
                         </div>
 
                         <div class="game-details__data-item">
                             <span class="game-details__data-label">Distribuidor</span>
-                            <span class="game-details__data-value">CD PROJEKT RED</span>
+                            <span class="game-details__data-value">Rockstar Games</span>
                         </div>
 
                         <div class="game-details__data-item">
                             <span class="game-details__data-label">Fecha de lanzamiento</span>
-                            <span class="game-details__data-value">10 de diciembre de 2020</span>
+                            <span class="game-details__data-value">19 de noviembre de 2026</span>
                         </div>
 
                         <div class="game-details__data-item">
-                            <span class="game-details__data-label">Plataforma</span>
-                            <span class="game-details__data-value">PC</span>
+                            <span class="game-details__data-label">Género</span>
+                            <span class="game-details__data-value">Acción y aventura</span>
                         </div>
 
                         <div class="game-details__data-item">
@@ -225,108 +305,214 @@
                         </div>
 
                         <div class="game-details__data-item">
-                            <span class="game-details__data-label">Idioma</span>
-                            <span class="game-details__data-value">Español</span>
+                            <span class="game-details__data-label">Edición</span>
+                            <span class="game-details__data-value">Ultimate Edition (digital)</span>
                         </div>
 
                     </div>
+
                 </section>
+
+
+                <!-- ULTIMATE EDITION -->
+
+                <section class="game-details__section">
+
+                    <h2 class="game-details__section-title">Contenido de la Ultimate Edition</h2>
+
+                    <div class="game-details__edition">
+
+                        <img
+                            src="https://www.rockstargames.com/VI/_next/static/media/GTAVI_FOB_UltimateEdition_Desktop_en_us.04i20kdr.r_mm.jpg?akim=1&amp;imdensity=1&amp;imwidth=3840"
+                            alt="Arte oficial de Grand Theft Auto VI: Ultimate Edition con Jason, Lucia y otros personajes"
+                            class="game-details__edition-image"
+                        >
+
+                        <div>
+
+                            <p class="game-details__edition-intro">
+                                Esta edición incluye Grand Theft Auto VI y la mejora Ultimate, con los siguientes elementos:
+                            </p>
+
+                            <ul class="game-details__edition-list">
+                                <li class="game-details__edition-item">Cheetah Grotti del 95</li>
+                                <li class="game-details__edition-item">Revólveres Hawk &amp; Little Morgan</li>
+                                <li class="game-details__edition-item">Variantes de armas personalizadas</li>
+                                <li class="game-details__edition-item">Vice City Style</li>
+                                <li class="game-details__edition-item">Vehículos del refugio de Jason</li>
+                                <li class="game-details__edition-item">Ganado Retro Build</li>
+                                <li class="game-details__edition-item">Rideout Customs Mod Shop</li>
+                                <li class="game-details__edition-item">Sara's Unisex Salon</li>
+                                <li class="game-details__edition-item">Shitzu Squalo</li>
+                                <li class="game-details__edition-item">Stock 305 Clothing Store</li>
+                                <li class="game-details__edition-item">Vapid Dominator Buggy del 67</li>
+                                <li class="game-details__edition-item">Electric Fang Tattoo Parlor</li>
+                                <li class="game-details__edition-item">One-Eyed Willie's Mod Shop</li>
+                                <li class="game-details__edition-item">Goodtime Gear</li>
+                                <li class="game-details__edition-item">PTT Youngin$ Illegal Goods Store</li>
+                                <li class="game-details__edition-item">Classic Car Collection</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SCREENSHOTS -->
+
+                <section class="game-details__section">
+
+                    <h2 class="game-details__section-title">Capturas de pantalla</h2>
+
+                    <div class="game-details__screenshots">
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-01.jpg" alt="Captura de pantalla 1 de Grand Theft Auto VI">
+                        </figure>
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-02.jpg" alt="Captura de pantalla 2 de Grand Theft Auto VI">
+                        </figure>
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-03.jpg" alt="Captura de pantalla 3 de Grand Theft Auto VI">
+                        </figure>
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-04.jpg" alt="Captura de pantalla 4 de Grand Theft Auto VI">
+                        </figure>
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-05.jpg" alt="Captura de pantalla 5 de Grand Theft Auto VI">
+                        </figure>
+                        <figure class="game-details__screenshot">
+                            <img src="../assets/images/games/gta6-screenshot-06.jpg" alt="Captura de pantalla 6 de Grand Theft Auto VI">
+                        </figure>
+                    </div>
+
+                </section>
+
+
+                <!-- ADDITIONAL INFORMATION -->
+
+                <section class="game-details__section">
+
+                    <h2 class="game-details__section-title">Información adicional</h2>
+
+                    <ul class="game-details__list">
+                        <li>La Ultimate Edition se vende en formato digital.</li>
+                        <li>El contenido de la mejora Ultimate se va desbloqueando a medida que avanza la historia.</li>
+                        <li>Está disponible en Steam, Play Station 5 y Xbox Series X &amp; Series S</li>
+                    </ul>
+
+                </section>
+
 
                 <!-- SYSTEM REQUIREMENTS -->
 
                 <section class="game-details__section">
+
                     <h2 class="game-details__section-title">Requisitos del sistema</h2>
 
-                    <div class="game-details__requirements">
+                    <p class="game-details__note">
+                        Datos ficticios creados para el proyecto académico.
+                    </p>
 
+                    <div class="game-details__requirements">
                         <article class="game-details__requirement">
                             <h3 class="game-details__requirement-title">Requisitos mínimos</h3>
-
                             <ul class="game-details__requirement-list">
                                 <li class="game-details__requirement-item">
-                                    <strong>Sistema operativo:</strong> Windows 10 de 64 bits.
+                                    <strong>Sistema operativo:</strong> Windows 11 de 64 bits.
                                 </li>
-
                                 <li class="game-details__requirement-item">
-                                    <strong>Procesador:</strong> Intel Core i7-6700 o AMD Ryzen 5 1600.
+                                    <strong>Procesador:</strong> Intel Core i7-8700 o AMD Ryzen 5 3600.
                                 </li>
-
-                                <li class="game-details__requirement-item">
-                                    <strong>Memoria RAM:</strong> 12 GB.
-                                </li>
-
-                                <li class="game-details__requirement-item">
-                                    <strong>Gráficos:</strong> NVIDIA GTX 1060 6 GB o AMD RX 580 8 GB.
-                                </li>
-
-                                <li class="game-details__requirement-item">
-                                    <strong>Almacenamiento:</strong> 70 GB disponibles.
-                                </li>
-                            </ul>
-                        </article>
-
-                        <article class="game-details__requirement">
-                            <h3 class="game-details__requirement-title">Requisitos recomendados</h3>
-
-                            <ul class="game-details__requirement-list">
-                                <li class="game-details__requirement-item">
-                                    <strong>Sistema operativo:</strong> Windows 10 de 64 bits.
-                                </li>
-
-                                <li class="game-details__requirement-item">
-                                    <strong>Procesador:</strong> Intel Core i7-12700 o AMD Ryzen 7 7800X3D.
-                                </li>
-
                                 <li class="game-details__requirement-item">
                                     <strong>Memoria RAM:</strong> 16 GB.
                                 </li>
-
                                 <li class="game-details__requirement-item">
-                                    <strong>Gráficos:</strong> NVIDIA RTX 2060 SUPER o AMD RX 5700 XT.
+                                    <strong>Gráficos:</strong> NVIDIA GTX 1080TI 11GB o AMD RX 5700.
                                 </li>
-
                                 <li class="game-details__requirement-item">
-                                    <strong>Almacenamiento:</strong> 70 GB SSD.
+                                    <strong>Almacenamiento:</strong> 210GB disponibles.
                                 </li>
                             </ul>
                         </article>
-
+                        <article class="game-details__requirement">
+                            <h3 class="game-details__requirement-title">Requisitos recomendados</h3>
+                            <ul class="game-details__requirement-list">
+                                <li class="game-details__requirement-item">
+                                    <strong>Sistema operativo:</strong> Windows 11 de 64 bits.
+                                </li>
+                                <li class="game-details__requirement-item">
+                                    <strong>Procesador:</strong> Intel Core i9-13900K o AMD Ryzen 7 9800X3D.
+                                </li>
+                                <li class="game-details__requirement-item">
+                                    <strong>Memoria RAM:</strong> 32 GB.
+                                </li>
+                                <li class="game-details__requirement-item">
+                                    <strong>Gráficos:</strong> NVIDIA RTX 5080 16GB o  RX 9070 XT.
+                                </li>
+                                <li class="game-details__requirement-item">
+                                    <strong>Almacenamiento:</strong> 210GB disponibles en SSD.
+                                </li>
+                            </ul>
+                        </article>
                     </div>
+
                 </section>
 
             </section>
 
         </div>
+
     </main>
+
 
     <!-- FOOTER -->
 
     <footer class="footer">
+
         <div class="footer__container">
 
-            <div class="footer__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+            <div class="footer__info">
+
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
+                </a>
+
+                <p class="footer__description">
+                    Tu destino para descubrir, comprar y disfrutar videojuegos.
+                </p>
+
             </div>
 
-            <p class="footer__description">
-                Tu próximo videojuego favorito está a un clic de distancia.
-            </p>
+            <nav class="footer__nav" aria-label="Navegacion del pie de pagina">
 
-            <nav class="footer__nav">
                 <a href="../index.html" class="footer__link">Inicio</a>
+
                 <a href="store.html" class="footer__link">Tienda</a>
+
                 <a href="community.html" class="footer__link">Comunidad</a>
-                <a href="contact.html" class="footer__link">Contacto</a>
+
+                <a href="library.html" class="footer__link">Biblioteca</a>
+
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
+
             </nav>
 
-            <p class="footer__copyright">
-                &copy; 2026 Steam. Todos los derechos reservados.
-            </p>
+        </div>
+
+        <div class="footer__copyright">
+
+            <p>&copy; 2026 Steam. Todos los derechos reservados.</p>
 
         </div>
+
     </footer>
 
-    <!-- JAVASCRIPT: conectar galeria, carrito, favoritos y datos del videojuego. -->
+    <!-- JavaScript: galeria de imagenes, agregar al carrito y favoritos. -->
 
 </body>
 </html>

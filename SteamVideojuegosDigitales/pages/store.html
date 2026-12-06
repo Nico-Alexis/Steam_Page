@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,10 +13,11 @@
 
     <meta property="og:title" content="Tienda | Steam">
     <meta property="og:description" content="Descubre videojuegos y ofertas en nuestra tienda.">
+    <meta property="og:image" content="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg">
     <meta property="og:type" content="website">
 
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
-        type="image/x-icon">
+        type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,56 +31,73 @@
     <!-- HEADER -->
 
     <header class="header">
+
         <div class="header__container">
 
-            <a href="../index.html" class="header__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
             </a>
 
-            <nav class="header__nav">
+            <nav class="header__nav" aria-label="Navegacion principal">
+
                 <ul class="header__menu">
-                    <li><a href="../index.html" class="header__link">Inicio</a></li>
-                    <li><a href="store.html" class="header__link header__link--active">Tienda</a></li>
-                    <li><a href="community.html" class="header__link">Comunidad</a></li>
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link header__link--active" aria-current="page">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link">BIBLIOTECA</a></li>
                 </ul>
+
             </nav>
 
             <div class="header__actions">
 
-                <a href="cart.html" class="header__cart">
-                    Carrito
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
                 </a>
 
                 <div class="header__account">
-                    <a href="login.html" class="header__account-link">Iniciar sesión</a>
-                    <a href="register.html" class="header__account-link">Registrarse</a>
+                    <a href="login.html" class="header__account-link">Iniciar sesion</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
                 </div>
 
-                <div class="header__profile" hidden>
-                    <img src="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/avatars/ee/eea4b4e6a6f9a4b4f7f4f4f4f4f4f4f4f4f4f4f4.jpg" alt="Avatar del usuario" class="header__avatar">
-                    <a href="../pages/profile.html" class="header__username">Username</a>
-                </div>
+                <a href="profile.html" class="header__profile" hidden>
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
+
             </div>
+
         </div>
+
     </header>
+
 
     <!-- MAIN -->
 
     <main class="store">
+
         <div class="store__container">
 
             <!-- STORE HEADER -->
 
             <section class="store__header">
+
                 <h1 class="store__title">Tienda</h1>
+
                 <p class="store__description">
                     Descubre nuevos videojuegos y encuentra tu próxima aventura.
                 </p>
+
             </section>
+
 
             <!-- STORE SEARCH -->
 
             <form class="store__search" role="search">
+
                 <input
                     type="search"
                     class="store__search-input"
@@ -91,19 +110,24 @@
                 <button type="submit" class="store__search-button">
                     Buscar
                 </button>
+
             </form>
+
 
             <!-- STORE CATEGORIES -->
 
             <nav class="store__categories" aria-label="Categorías de videojuegos">
-                <a href="#" class="store__category store__category--active">Todos</a>
-                <a href="#" class="store__category">Acción</a>
-                <a href="#" class="store__category">Aventura</a>
-                <a href="#" class="store__category">RPG</a>
-                <a href="#" class="store__category">Estrategia</a>
-                <a href="#" class="store__category">Deportes</a>
-                <a href="#" class="store__category">Indie</a>
+
+                <a href="#" class="store__category store__category--active" data-category="all">Todos</a>
+                <a href="#" class="store__category" data-category="action">Acción</a>
+                <a href="#" class="store__category" data-category="adventure">Aventura</a>
+                <a href="#" class="store__category" data-category="rpg">RPG</a>
+                <a href="#" class="store__category" data-category="strategy">Estrategia</a>
+                <a href="#" class="store__category" data-category="sports">Deportes</a>
+                <a href="#" class="store__category" data-category="indie">Indie</a>
+
             </nav>
+
 
             <!-- STORE CONTENT -->
 
@@ -114,9 +138,11 @@
                 <aside class="store__sidebar">
 
                     <section class="store__filter">
+
                         <h2 class="store__filter-title">Precio</h2>
 
                         <div class="store__filter-list">
+
                             <label class="store__filter-item">
                                 <input type="checkbox" name="price" value="free">
                                 Gratis
@@ -136,13 +162,18 @@
                                 <input type="checkbox" name="price" value="under60">
                                 Menos de $60
                             </label>
+
                         </div>
+
                     </section>
 
+
                     <section class="store__filter">
+
                         <h2 class="store__filter-title">Tipo de juego</h2>
 
                         <div class="store__filter-list">
+
                             <label class="store__filter-item">
                                 <input type="checkbox" name="type" value="singleplayer">
                                 Un jugador
@@ -157,13 +188,18 @@
                                 <input type="checkbox" name="type" value="online">
                                 En línea
                             </label>
+
                         </div>
+
                     </section>
 
+
                     <section class="store__filter">
+
                         <h2 class="store__filter-title">Características</h2>
 
                         <div class="store__filter-list">
+
                             <label class="store__filter-item">
                                 <input type="checkbox" name="features" value="controller">
                                 Compatible con mando
@@ -178,16 +214,20 @@
                                 <input type="checkbox" name="features" value="cloud">
                                 Guardado en la nube
                             </label>
+
                         </div>
+
                     </section>
 
                 </aside>
+
 
                 <!-- STORE CATALOG -->
 
                 <section class="store__catalog">
 
                     <div class="store__catalog-header">
+
                         <h2 class="store__catalog-title">Todos los videojuegos</h2>
 
                         <select class="store__sort" name="sort" aria-label="Ordenar videojuegos">
@@ -197,333 +237,756 @@
                             <option value="name">Nombre</option>
                             <option value="newest">Más recientes</option>
                         </select>
-                    </div>
-
-                    <!-- GAME GRID -->
-
-                    <div class="store__grid">
-
-                        <!-- GAME 1 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077" class="game-card__image">
-                                <span class="game-card__badge">Más vendido</span>
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Cyberpunk 2077</h3>
-                                <p class="game-card__description">Explora Night City en una aventura de mundo abierto.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">RPG</span>
-                                    <span class="game-card__tag">Acción</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$59.99</span>
-                                    <a href="game-details.html" class="game-card__button">Ver juego</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 2 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Elden Ring</h3>
-                                <p class="game-card__description">Descubre un vasto mundo de fantasía y desafíos.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">RPG</span>
-                                    <span class="game-card__tag">Aventura</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$59.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 3 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Red Dead Redemption 2</h3>
-                                <p class="game-card__description">Vive una historia ambientada en el viejo oeste.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Acción</span>
-                                    <span class="game-card__tag">Aventura</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$59.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 4 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" alt="Baldur's Gate 3" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Baldur's Gate 3</h3>
-                                <p class="game-card__description">Construye tu propia aventura en un mundo fantástico.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">RPG</span>
-                                    <span class="game-card__tag">Estrategia</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$59.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 5 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg" alt="Stardew Valley" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Stardew Valley</h3>
-                                <p class="game-card__description">Construye y administra tu propia granja.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Indie</span>
-                                    <span class="game-card__tag">Simulación</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$14.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 6 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg" alt="Hollow Knight" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Hollow Knight</h3>
-                                <p class="game-card__description">Explora un misterioso reino subterráneo.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Indie</span>
-                                    <span class="game-card__tag">Aventura</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$14.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 7 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg" alt="Hades" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Hades</h3>
-                                <p class="game-card__description">Lucha para escapar del inframundo.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Acción</span>
-                                    <span class="game-card__tag">Roguelike</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$24.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 8 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg" alt="Portal 2" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Portal 2</h3>
-                                <p class="game-card__description">Resuelve acertijos utilizando portales.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Puzles</span>
-                                    <span class="game-card__tag">Ciencia ficción</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$9.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 9 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Counter-Strike 2" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Counter-Strike 2</h3>
-                                <p class="game-card__description">Compite en partidas tácticas multijugador.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">FPS</span>
-                                    <span class="game-card__tag">Multijugador</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">Gratis</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 10 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg" alt="Rust" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Rust</h3>
-                                <p class="game-card__description">Sobrevive en un mundo abierto multijugador.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Supervivencia</span>
-                                    <span class="game-card__tag">Multijugador</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$39.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 11 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg" alt="Terraria" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Terraria</h3>
-                                <p class="game-card__description">Explora, construye y combate en un mundo 2D.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Aventura</span>
-                                    <span class="game-card__tag">Sandbox</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">$9.99</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- GAME 12 -->
-
-                        <article class="game-card">
-                            <div class="game-card__image-container">
-                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg" alt="Team Fortress 2" class="game-card__image">
-                            </div>
-
-                            <div class="game-card__content">
-                                <h3 class="game-card__title">Team Fortress 2</h3>
-                                <p class="game-card__description">Disfruta de combates por equipos llenos de acción.</p>
-
-                                <div class="game-card__tags">
-                                    <span class="game-card__tag">Acción</span>
-                                    <span class="game-card__tag">Multijugador</span>
-                                </div>
-
-                                <div class="game-card__footer">
-                                    <span class="game-card__price">Gratis</span>
-                                    <button type="button" class="game-card__button">Ver juego</button>
-                                </div>
-                            </div>
-                        </article>
 
                     </div>
 
-                    <!-- STORE PAGINATION -->
 
-                    <nav class="store__pagination" aria-label="Paginación de videojuegos">
-                        <button type="button" class="store__pagination-button store__pagination-button--active">1</button>
-                        <button type="button" class="store__pagination-button">2</button>
-                        <button type="button" class="store__pagination-button">3</button>
-                        <button type="button" class="store__pagination-button">Siguiente</button>
+                    <!-- ENLACES A LAS SECCIONES -->
+
+                    <nav class="store__shortcuts" aria-label="Secciones de la tienda">
+
+                        <a href="#mas-vendidos" class="store__shortcut">Más vendidos</a>
+                        <a href="#lanzamientos-recientes" class="store__shortcut">Lanzamientos recientes</a>
+                        <a href="#recomendados" class="store__shortcut">Recomendados</a>
+                        <a href="#juegos-populares" class="store__shortcut">Juegos populares</a>
+                        <a href="#accion-y-aventura" class="store__shortcut">Acción y aventura</a>
+                        <a href="#terror-y-supervivencia" class="store__shortcut">Terror y supervivencia</a>
+                        <a href="#ofertas-especiales" class="store__shortcut">Ofertas especiales</a>
+
                     </nav>
 
+
+                    <!-- Los precios y descuentos de esta tienda son ficticios. -->
+
+
+                    <section class="store__section" id="mas-vendidos" aria-labelledby="mas-vendidos-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="mas-vendidos-title">Más vendidos</h3>
+                            <p class="store__section-description">Los videojuegos favoritos de nuestra comunidad.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-730" data-game-id="730" data-price="0">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Counter-Strike 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Counter-Strike 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Disparos</span>
+                                            <span class="game-card__tag">Multijugador</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">Gratis</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-1245620" data-game-id="1245620" data-price="59.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Elden Ring</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">RPG</span>
+                                            <span class="game-card__tag">Acción</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$59.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-1086940" data-game-id="1086940" data-price="59.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" alt="Baldur's Gate 3" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Baldur's Gate 3</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">RPG</span>
+                                            <span class="game-card__tag">Estrategia</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$59.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-1174180" data-game-id="1174180" data-price="59.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Red Dead Redemption 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Aventura</span>
+                                            <span class="game-card__tag">Mundo abierto</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$59.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-413150" data-game-id="413150" data-price="14.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg" alt="Stardew Valley" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Stardew Valley</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Simulación</span>
+                                            <span class="game-card__tag">Indie</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$14.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-105600" data-game-id="105600" data-price="9.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg" alt="Terraria" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Terraria</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Aventura</span>
+                                            <span class="game-card__tag">Indie</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$9.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="lanzamientos-recientes" aria-labelledby="lanzamientos-recientes-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="lanzamientos-recientes-title">Lanzamientos recientes</h3>
+                            <p class="store__section-description">Los títulos más nuevos del catálogo.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-gta-vi-ultimate" data-game-id="gta-vi-ultimate" data-price="99.99">
+                                <a href="game-details.html" class="game-card__link">
+                                    <div class="game-card__image-container">
+                                        <img src="../assets/images/games/gta6-card.jpg" alt="Grand Theft Auto VI: Ultimate Edition" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Grand Theft Auto VI: Ultimate Edition</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Aventura</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$99.99</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-4080220" data-game-id="4080220" data-price="69.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1796407205" alt="EA SPORTS FC 27" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">EA SPORTS FC 27</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Deportes</span>
+                                            <span class="game-card__tag">Fútbol</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$69.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-3010850" data-game-id="3010850" data-price="69.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3010850/1abb0c5ef76c14f463dd6e3964adb64f984237d2/header.jpg?t=1794241534" alt="Gears of War: E-Day" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Gears of War: E-Day</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Disparos</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$69.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="recomendados" aria-labelledby="recomendados-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="recomendados-title">Recomendados</h3>
+                            <p class="store__section-description">Experiencias muy bien valoradas que te pueden gustar.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-1145360" data-game-id="1145360" data-price="24.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg" alt="Hades" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Hades</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Indie</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$24.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-367520" data-game-id="367520" data-price="14.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg" alt="Hollow Knight" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Hollow Knight</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Aventura</span>
+                                            <span class="game-card__tag">Indie</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$14.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-1817070" data-game-id="1817070" data-price="59.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg" alt="Marvel's Spider-Man Remastered" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Marvel's Spider-Man Remastered</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Superhéroes</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$59.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="juegos-populares" aria-labelledby="juegos-populares-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="juegos-populares-title">Juegos populares</h3>
+                            <p class="store__section-description">Títulos con una gran comunidad de jugadores.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-570" data-game-id="570" data-price="0">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Dota 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Estrategia</span>
+                                            <span class="game-card__tag">Multijugador</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">Gratis</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-252490" data-game-id="252490" data-price="39.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg" alt="Rust" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Rust</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Supervivencia</span>
+                                            <span class="game-card__tag">Multijugador</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$39.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-440" data-game-id="440" data-price="0">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg" alt="Team Fortress 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Team Fortress 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Disparos</span>
+                                            <span class="game-card__tag">Multijugador</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">Gratis</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="accion-y-aventura" aria-labelledby="accion-y-aventura-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="accion-y-aventura-title">Acción y aventura</h3>
+                            <p class="store__section-description">Historias intensas y mundos para explorar.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-2531310" data-game-id="2531310" data-price="49.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg" alt="The Last of Us Part II Remastered" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">The Last of Us Part II Remastered</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Supervivencia</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$49.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-2322010" data-game-id="2322010" data-price="59.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg" alt="God of War Ragnarök" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">God of War Ragnarök</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Mitología</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$59.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-409710" data-game-id="409710" data-price="19.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/409710/header.jpg" alt="BioShock Remastered" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">BioShock Remastered</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Disparos</span>
+                                            <span class="game-card__tag">Aventura</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$19.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="terror-y-supervivencia" aria-labelledby="terror-y-supervivencia-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="terror-y-supervivencia-title">Terror y supervivencia</h3>
+                            <p class="store__section-description">Para quienes disfrutan de la tensión.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--catalog" id="game-3764200" data-game-id="3764200" data-price="69.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172" alt="Resident Evil Requiem" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Resident Evil Requiem</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Terror</span>
+                                            <span class="game-card__tag">Supervivencia</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$69.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-239140" data-game-id="239140" data-price="19.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/239140/header.jpg" alt="Dying Light" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Dying Light</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Terror</span>
+                                            <span class="game-card__tag">Mundo abierto</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$19.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--catalog" id="game-242760" data-game-id="242760" data-price="19.99">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg" alt="The Forest" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">The Forest</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Supervivencia</span>
+                                            <span class="game-card__tag">Terror</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__price">$19.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="store__section" id="ofertas-especiales" aria-labelledby="ofertas-especiales-title">
+
+                        <header class="store__section-header">
+                            <h3 class="store__section-title" id="ofertas-especiales-title">Ofertas especiales</h3>
+                            <p class="store__section-description">Descuentos por tiempo limitado en grandes clásicos.</p>
+                        </header>
+
+                        <div class="store__grid">
+
+                            <article class="game-card game-card--offer" id="game-550" data-game-id="550" data-price="2.00" data-discount="80">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg" alt="Left 4 Dead 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Left 4 Dead 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Disparos</span>
+                                            <span class="game-card__tag">Cooperativo</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-80%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$9.99</span>
+                                                <span class="game-card__price-current">$2.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-381210" data-game-id="381210" data-price="8.00" data-discount="60">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg" alt="Dead by Daylight" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Dead by Daylight</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Terror</span>
+                                            <span class="game-card__tag">Multijugador</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-60%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$19.99</span>
+                                                <span class="game-card__price-current">$8.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-3240220" data-game-id="3240220" data-price="15.00" data-discount="50">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782" alt="Grand Theft Auto V" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Grand Theft Auto V</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Mundo abierto</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-50%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$29.99</span>
+                                                <span class="game-card__price-current">$15.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-1091500" data-game-id="1091500" data-price="21.00" data-discount="65">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Cyberpunk 2077</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">RPG</span>
+                                            <span class="game-card__tag">Mundo abierto</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-65%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$59.99</span>
+                                                <span class="game-card__price-current">$21.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-200260" data-game-id="200260" data-price="5.00" data-discount="75">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/200260/header.jpg" alt="Batman: Arkham City" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Batman: Arkham City</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Aventura</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-75%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$19.99</span>
+                                                <span class="game-card__price-current">$5.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-220240" data-game-id="220240" data-price="4.00" data-discount="80">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/220240/header.jpg" alt="Far Cry 3" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Far Cry 3</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Acción</span>
+                                            <span class="game-card__tag">Disparos</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-80%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$19.99</span>
+                                                <span class="game-card__price-current">$4.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-70" data-game-id="70" data-price="5.00" data-discount="50">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/70/header.jpg" alt="Half-Life" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Half-Life</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Disparos</span>
+                                            <span class="game-card__tag">Clásico</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-50%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$9.99</span>
+                                                <span class="game-card__price-current">$5.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-1971870" data-game-id="1971870" data-price="15.00" data-discount="70">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1971870/header.jpg" alt="Mortal Kombat 1" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Mortal Kombat 1</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Lucha</span>
+                                            <span class="game-card__tag">Acción</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-70%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$49.99</span>
+                                                <span class="game-card__price-current">$15.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--offer" id="game-620" data-game-id="620" data-price="2.00" data-discount="80">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg" alt="Portal 2" class="game-card__image">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h4 class="game-card__title">Portal 2</h4>
+                                        <div class="game-card__tags">
+                                            <span class="game-card__tag">Puzles</span>
+                                            <span class="game-card__tag">Ciencia ficción</span>
+                                        </div>
+                                        <div class="game-card__footer">
+                                            <span class="game-card__discount">-80%</span>
+                                            <span class="game-card__prices">
+                                                <span class="game-card__price-old">$9.99</span>
+                                                <span class="game-card__price-current">$2.00</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
                 </section>
+
             </div>
+
         </div>
+
     </main>
+
 
     <!-- FOOTER -->
 
     <footer class="footer">
+
         <div class="footer__container">
 
-            <div class="footer__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+            <div class="footer__info">
+
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
+                </a>
+
+                <p class="footer__description">
+                    Tu destino para descubrir, comprar y disfrutar videojuegos.
+                </p>
+
             </div>
 
-            <p class="footer__description">
-                Tu próximo videojuego favorito está a un clic de distancia.
-            </p>
+            <nav class="footer__nav" aria-label="Navegacion del pie de pagina">
 
-            <nav class="footer__nav">
                 <a href="../index.html" class="footer__link">Inicio</a>
+
                 <a href="store.html" class="footer__link">Tienda</a>
+
                 <a href="community.html" class="footer__link">Comunidad</a>
-                <a href="contact.html" class="footer__link">Contacto</a>
+
+                <a href="library.html" class="footer__link">Biblioteca</a>
+
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
+
             </nav>
 
-            <p class="footer__copyright">
-                &copy; 2026 Steam. Todos los derechos reservados.
-            </p>
+        </div>
+
+        <div class="footer__copyright">
+
+            <p>&copy; 2026 Steam. Todos los derechos reservados.</p>
 
         </div>
+
     </footer>
 
-    <!-- JAVASCRIPT: conectar buscador, filtros, ordenamiento, paginacion y botones de videojuegos. -->
+    <!-- JavaScript: busqueda, filtros, orden y agregar al carrito. -->
 
 </body>
 </html>
