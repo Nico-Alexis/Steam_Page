@@ -205,7 +205,7 @@
 /*===== RESUMEN =====*/
 .cart-summary {
     position: sticky;
-    top: var(--spacing-medium);
+    top: calc(var(--sticky-top) + var(--spacing-medium));
 }
 
 .cart-summary__lines {

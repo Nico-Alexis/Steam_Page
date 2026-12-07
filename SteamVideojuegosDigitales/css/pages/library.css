@@ -14,22 +14,26 @@
 .library__app {
     display: grid;
     grid-template-columns: 280px minmax(0, 1fr);
-    max-width: 1600px;
-    margin: 0 auto;
+    /* Mismo ancho util que el resto de las paginas (contenedor menos su relleno lateral). */
+    width: min(var(--container-width) - 2 * var(--spacing-large), 100% - 2 * var(--spacing-large));
+    margin: var(--spacing-large) auto 0;
     min-height: 70vh;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-small);
     animation: library-reveal var(--transition-medium);
 }
 
 /*===== BARRA LATERAL =====*/
 .library__sidebar {
     border-right: 1px solid var(--border-color);
+    border-radius: var(--border-radius-small) 0 0 var(--border-radius-small);
     background-color: var(--color-primary-dark);
 }
 
 .library__sidebar-inner {
     position: sticky;
-    top: 0;
-    max-height: 100vh;
+    top: var(--sticky-top);
+    max-height: calc(100vh - var(--sticky-top));
     overflow-y: auto;
 }
 
@@ -66,7 +70,7 @@
     border-left: 3px solid transparent;
     color: var(--color-text);
     font-size: var(--font-size-menu);
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .library__item:hover,
@@ -143,7 +147,7 @@
 
 /* Deja espacio al saltar a una tarjeta desde la barra lateral. */
 .library__card {
-    scroll-margin-top: var(--spacing-xl);
+    scroll-margin-top: calc(var(--sticky-top) + var(--spacing-large));
 }
 
 /*===== ANIMACION =====*/
@@ -174,6 +178,7 @@
     .library__sidebar {
         border-right: 0;
         border-bottom: 1px solid var(--border-color);
+        border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
     }
 
     .library__sidebar-inner {

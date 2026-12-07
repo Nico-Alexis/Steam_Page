@@ -7,9 +7,10 @@
 }
 
 .store__container {
-    width: 90%;
+    width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
+    padding: 0 var(--spacing-large);
 }
 
 /*===== STORE HEADER =====*/
@@ -21,7 +22,9 @@
 .store__title {
     margin-bottom: var(--spacing-small);
     color: var(--color-white);
-    font-size: var(--font-size-xxl);
+    font-size: var(--page-title-size);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .store__description {
@@ -265,8 +268,12 @@
 }
 
 @media (max-width: 480px) {
+    .store__container {
+        padding: 0 var(--spacing-medium);
+    }
+
     .store__title {
-        font-size: var(--font-size-xl);
+        font-size: var(--font-size-large);
     }
 
     .store__search {

@@ -78,8 +78,8 @@
 /*===== PESTAÑAS (glassmorphism) =====*/
 .community__tabs {
     position: sticky;
-    top: 0;
-    z-index: 5;
+    top: calc(var(--sticky-top) + var(--spacing-small));
+    z-index: var(--z-sticky);
     margin: var(--spacing-medium) 0 var(--spacing-large);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-small);
@@ -127,7 +127,7 @@
 
 /* Deja espacio para la barra de pestañas fija al saltar a una seccion. */
 .community__section {
-    scroll-margin-top: 72px;
+    scroll-margin-top: calc(var(--sticky-top) + 72px);
 }
 
 /*===== COMPARTIR (formulario del caso con usuario) =====*/
@@ -303,53 +303,6 @@
     text-align: center;
 }
 
-/*===== AVATAR (bloque reutilizable) =====*/
-.avatar {
-    display: flex;
-    flex: none;
-    justify-content: center;
-    align-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 3px;
-    color: var(--color-text-white);
-    font-size: var(--font-size-large);
-    font-weight: 700;
-}
-
-.avatar--small {
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--color-text-light);
-    font-size: var(--font-size-medium);
-}
-
-/* Estado del amigo: el borde del avatar cambia de color. */
-.avatar--online {
-    border-color: var(--color-info);
-}
-
-.avatar--ingame {
-    border-color: var(--color-success);
-}
-
-/* Colores de avatar: se asignan por usuario mientras no existan fotos. */
-.avatar--blue {
-    background: linear-gradient(135deg, #1a9fff, #1b2838);
-}
-
-.avatar--green {
-    background: linear-gradient(135deg, #75b022, #1b3a1f);
-}
-
-.avatar--orange {
-    background: linear-gradient(135deg, #e67e22, #4a2410);
-}
-
-.avatar--purple {
-    background: linear-gradient(135deg, #8e44ad, #2a1840);
-}
-
 .review__name {
     max-width: 100%;
     color: var(--color-secondary);
@@ -436,62 +389,7 @@
     font-weight: 500;
 }
 
-/*===== AMIGOS =====*/
-.friend {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-medium);
-    padding: 10px var(--spacing-medium);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    transition: background-color var(--transition-fast);
-}
-
-.friend:first-child {
-    border-top: 0;
-}
-
-.friend:hover {
-    background-color: var(--color-background-hover);
-}
-
-.friend__info {
-    min-width: 0;
-}
-
-.friend__name {
-    color: var(--color-text-white);
-    font-weight: 500;
-    overflow-wrap: anywhere;
-}
-
-.friend__status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--color-text-light);
-    font-size: var(--font-size-small);
-}
-
-.friend__status::before {
-    content: "";
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: var(--border-radius-round);
-    background-color: currentColor;
-}
-
-.friend__status--online {
-    color: var(--color-info);
-}
-
-.friend__status--online::before {
-    animation: community-pulse 2s ease-out infinite;
-}
-
-.friend__status--ingame {
-    color: var(--color-success);
-}
+/* Avatares y filas de amigos: ver css/components/user.css */
 
 /*===== GRUPOS =====*/
 .group {
@@ -571,21 +469,9 @@
     }
 }
 
-@keyframes community-pulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba(102, 192, 244, 0.6);
-    }
-
-    70%,
-    100% {
-        box-shadow: 0 0 0 6px rgba(102, 192, 244, 0);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
-    .share,
-    .friend__status--online::before {
+    .share {
         animation: none;
     }
 }

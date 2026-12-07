@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VISTA PREVIA | Steam | Mi perfil</title>
+
+    <meta name="description" content="Consulta tu nivel, tus logros y tus amigos en tu perfil de Steam.">
+    <meta name="author" content="Steam">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
+        type="image/webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header__container">
+
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
+            </a>
+
+            <nav class="header__nav" aria-label="Navegación principal">
+
+                <ul class="header__menu">
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link">BIBLIOTECA</a></li>
+                </ul>
+
+            </nav>
+
+            <div class="header__actions">
+
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
+                </a>
+
+                <div class="header__account" hidden>
+                    <a href="login.html" class="header__account-link">Iniciar sesión</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
+                </div>
+
+                <a href="profile.html" class="header__profile">
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="profile">
+
+        <div class="profile__container">
+
+            <!-- Caso base: el perfil queda oculto y se piden login o registro. -->
+
+            <div class="profile__gate" data-auth-guest hidden>
+
+                <section class="panel" aria-labelledby="profile-gate-title">
+
+                    <header class="panel__header">
+                        <h1 class="panel__title" id="profile-gate-title">Mi perfil</h1>
+                    </header>
+
+                    <div class="panel__body">
+
+                        <div class="auth-prompt">
+
+                            <h2 class="auth-prompt__title">Inicia sesión para ver tu perfil</h2>
+
+                            <p class="auth-prompt__text">
+                                Tu perfil muestra tu nivel, tus logros y tus amigos.
+                            </p>
+
+                            <div class="auth-prompt__actions">
+                                <a href="login.html" class="button auth-prompt__button">Iniciar sesión</a>
+                                <a href="register.html" class="button button--secondary auth-prompt__button">Registrarse</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Caso con usuario: oculto hasta que JavaScript quite el atributo hidden. -->
+
+            <div class="profile__content" data-auth-user>
+
+                <!-- BREADCRUMB -->
+
+                <nav class="profile__breadcrumb" aria-label="Ruta de navegación">
+                    <a href="../index.html">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Mi perfil</span>
+                </nav>
+
+
+                <!-- ENCABEZADO DEL PERFIL -->
+
+                <section class="profile__header" aria-labelledby="profile-title">
+
+                    <span class="avatar avatar--large avatar--blue" aria-hidden="true">U</span>
+
+                    <div class="profile__identity">
+
+                        <h1 class="profile__username" id="profile-title" data-profile-username>Username</h1>
+
+                        <p class="profile__status">En línea</p>
+
+                        <p class="profile__bio" data-profile-bio>
+                            Aquí aparecerá la descripción de tu perfil.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DISTRIBUCION -->
+
+                <div class="profile__layout">
+
+                    <!-- BARRA LATERAL -->
+
+                    <aside class="profile__sidebar" aria-label="Información del perfil">
+
+                        <section class="panel" aria-label="Nivel y secciones del perfil">
+
+                            <div class="panel__body">
+                                <div class="profile-level">
+                                    <span class="profile-level__badge" aria-hidden="true">1</span>
+                                    <p class="profile-level__label">Nivel 1</p>
+                                </div>
+                            </div>
+
+                            <nav aria-label="Secciones del perfil">
+                                <ul class="profile-menu">
+
+                                <li class="profile-menu__item">
+                                    <a href="library.html" class="profile-menu__link">
+                                        <span>Juegos</span>
+                                        <span class="profile-menu__count">8</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Inventario</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Capturas</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Videos</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Artículos del Workshop</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="community.html#resenas" class="profile-menu__link">
+                                        <span>Reseñas</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Guías</span>
+                                    </a>
+                                </li>
+
+                                <li class="profile-menu__item">
+                                    <a href="#" class="profile-menu__link">
+                                        <span>Material gráfico</span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </nav>
+
+                        </section>
+
+
+                        <section class="panel" aria-labelledby="profile-friends-title">
+
+                            <header class="panel__header">
+                                <h2 class="panel__title" id="profile-friends-title">Amigos</h2>
+                                <span class="panel__count">4</span>
+                            </header>
+
+                            <div class="panel__body panel__body--flush">
+
+                                <ul class="friends">
+
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--online avatar--blue" aria-hidden="true">E</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Ezequiel Cutipa</p>
+                                        <p class="friend__status friend__status--online">En línea</p>
+                                    </div>
+                                </li>
+
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--ingame avatar--green" aria-hidden="true">A</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">AxeIsvanies</p>
+                                        <p class="friend__status friend__status--ingame">Jugando a Resident Evil Requiem</p>
+                                    </div>
+                                </li>
+
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--orange" aria-hidden="true">S</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Snow99</p>
+                                        <p class="friend__status">Desconectado</p>
+                                    </div>
+                                </li>
+
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--online avatar--purple" aria-hidden="true">I</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Ignacio777</p>
+                                        <p class="friend__status friend__status--online">En línea</p>
+                                    </div>
+                                </li>
+                                </ul>
+
+                            </div>
+
+                        </section>
+
+                    </aside>
+
+
+                    <!-- CONTENIDO PRINCIPAL -->
+
+                    <div class="profile__main">
+
+                        <section class="panel" aria-labelledby="profile-achievements-title">
+
+                            <header class="panel__header">
+                                <h2 class="panel__title" id="profile-achievements-title">Juegos completados al 100 %</h2>
+                                <span class="panel__count">3</span>
+                            </header>
+
+                            <div class="profile-summary">
+                                <p class="profile-summary__item">
+                                    <strong class="profile-summary__value">223</strong>
+                                    <span class="profile-summary__label">logros desbloqueados</span>
+                                </p>
+                                <p class="profile-summary__item">
+                                    <strong class="profile-summary__value">3</strong>
+                                    <span class="profile-summary__label">juegos completados</span>
+                                </p>
+                            </div>
+
+                            <div class="panel__body panel__body--flush">
+
+                            <article class="achievement" data-game-id="left-4-dead-2">
+
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg" alt="Portada de Left 4 Dead 2" class="achievement__image" width="184" height="86" loading="lazy">
+
+                                <div class="achievement__body">
+
+                                    <div class="achievement__heading">
+                                        <h3 class="achievement__name">Left 4 Dead 2</h3>
+                                        <span class="achievement__badge">100 %</span>
+                                    </div>
+
+                                    <p class="achievement__count"><strong>101 / 101</strong> logros</p>
+
+                                    <div class="achievement__bar" role="progressbar" aria-label="Logros completados de Left 4 Dead 2" aria-valuemin="0" aria-valuemax="101" aria-valuenow="101">
+                                        <span class="achievement__bar-fill"></span>
+                                    </div>
+
+                                    <p class="achievement__note">Logros de Steam: 101 en total.</p>
+
+                                </div>
+
+                            </article>
+
+                            <article class="achievement" data-game-id="cyberpunk-2077">
+
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Portada de Cyberpunk 2077" class="achievement__image" width="184" height="86" loading="lazy">
+
+                                <div class="achievement__body">
+
+                                    <div class="achievement__heading">
+                                        <h3 class="achievement__name">Cyberpunk 2077</h3>
+                                        <span class="achievement__badge">100 %</span>
+                                    </div>
+
+                                    <p class="achievement__count"><strong>57 / 57</strong> logros</p>
+
+                                    <div class="achievement__bar" role="progressbar" aria-label="Logros completados de Cyberpunk 2077" aria-valuemin="0" aria-valuemax="57" aria-valuenow="57">
+                                        <span class="achievement__bar-fill"></span>
+                                    </div>
+
+                                    <p class="achievement__note">Logros de Steam: 57 en total, con Phantom Liberty.</p>
+
+                                </div>
+
+                            </article>
+
+                            <article class="achievement" data-game-id="bioshock-remastered">
+
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/409710/header.jpg" alt="Portada de BioShock Remastered" class="achievement__image" width="184" height="86" loading="lazy">
+
+                                <div class="achievement__body">
+
+                                    <div class="achievement__heading">
+                                        <h3 class="achievement__name">BioShock Remastered</h3>
+                                        <span class="achievement__badge">100 %</span>
+                                    </div>
+
+                                    <p class="achievement__count"><strong>65 / 65</strong> logros</p>
+
+                                    <div class="achievement__bar" role="progressbar" aria-label="Logros completados de BioShock Remastered" aria-valuemin="0" aria-valuemax="65" aria-valuenow="65">
+                                        <span class="achievement__bar-fill"></span>
+                                    </div>
+
+                                    <p class="achievement__note">Logros de Steam: 65 en total.</p>
+
+                                </div>
+
+                            </article>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer__container">
+
+            <div class="footer__info">
+
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
+                </a>
+
+                <p class="footer__description">
+                    Tu destino para descubrir, comprar y disfrutar videojuegos.
+                </p>
+
+            </div>
+
+            <nav class="footer__nav" aria-label="Navegación del pie de página">
+
+                <a href="../index.html" class="footer__link">Inicio</a>
+
+                <a href="store.html" class="footer__link">Tienda</a>
+
+                <a href="community.html" class="footer__link">Comunidad</a>
+
+                <a href="library.html" class="footer__link">Biblioteca</a>
+
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__copyright">
+
+            <p>&copy; 2026 Steam. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript (a cargo del compañero):
+         Al iniciar sesión, agregar hidden a todo [data-auth-guest] y quitarlo de todo [data-auth-user]. Al cerrar sesión, hacer lo contrario.
+         Nombre y descripcion del usuario: [data-profile-username] y [data-profile-bio]. La inicial del avatar es el primer caracter del nombre.
+    -->
+
+</body>
+</html>

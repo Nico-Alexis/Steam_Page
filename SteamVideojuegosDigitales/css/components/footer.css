@@ -31,13 +31,6 @@
     letter-spacing: 2px;
 }
 
-/* Regla de compatibilidad temporal para paginas con el footer antiguo. */
-/* Se elimina cuando todas las paginas usen el footer nuevo. */
-.footer__logo img {
-    width: 140px;
-    height: auto;
-}
-
 .footer__logo .footer__logo-image {
     width: 32px;
     height: 32px;

@@ -6,9 +6,10 @@
 }
 
 .game-details__container {
-    width: 90%;
+    width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
+    padding: 0 var(--spacing-large);
 }
 
 /*===== BREADCRUMB =====*/
@@ -35,7 +36,9 @@
 .game-details__title {
     margin-bottom: var(--spacing-small);
     color: var(--color-white);
-    font-size: var(--font-size-xxl);
+    font-size: var(--page-title-size);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .game-details__subtitle {
@@ -460,8 +463,12 @@
 }
 
 @media (max-width: 480px) {
+    .game-details__container {
+        padding: 0 var(--spacing-medium);
+    }
+
     .game-details__title {
-        font-size: var(--font-size-xl);
+        font-size: var(--font-size-large);
     }
 
     .game-details__screenshots,
