@@ -260,23 +260,165 @@ async function initStorePage() {
     const storeMain = document.querySelector('main.store');
     if (!storeMain) return;
 
-    let currentFilters = { q: '', genero: '', max: 10000, orden: 'titulo_asc' };
+    const currentFilters = {
+        q: '',
+        genero: '',
+        orden: 'popular',
+        prices: [],    // ['free', 'under10', 'under30', 'under60']
+        types: [],     // ['singleplayer', 'multiplayer', 'online']
+        features: []   // ['controller', 'achievements', 'cloud']
+    };
+
+    const normalizeText = (str = '') =>
+        String(str)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+    // Mapeo de los values del HTML a palabras clave que pueden venir en tu API/BD
+    const TAG_KEYWORDS = {
+        singleplayer: ['un jugador', 'singleplayer', 'single-player', 'solitario'],
+        multiplayer: ['multijugador', 'multiplayer', 'cooperativo', 'co-op', 'pvp'],
+        online: ['en linea', 'online', 'multijugador', 'mmo'],
+        controller: ['mando', 'controller', 'gamepad', 'control'],
+        achievements: ['logros', 'achievements'],
+        cloud: ['nube', 'cloud', 'guardado en la nube']
+    };
+
+    function getMaxPriceForAPI() {
+        if (!currentFilters.prices.length) return 10000;
+        const limits = { free: 0, under10: 10, under30: 30, under60: 60 };
+        return Math.max(...currentFilters.prices.map(p => limits[p] ?? 10000));
+    }
+
+    function matchesPrice(game) {
+        if (!currentFilters.prices.length) return true;
+        const price = Number(game.precio_final ?? 0);
+
+        return currentFilters.prices.some(rule => {
+            if (rule === 'free') return price === 0;
+            if (rule === 'under10') return price < 10;
+            if (rule === 'under30') return price < 30;
+            if (rule === 'under60') return price < 60;
+            return true;
+        });
+    }
+
+    function matchesTags(game, selectedValues) {
+        if (!selectedValues.length) return true;
+
+        // Reúne texto de categorías, tipo, características o descripción que devuelva tu API
+        const gameText = normalizeText([
+            ...(Array.isArray(game.categorias) ? game.categorias : []),
+            ...(Array.isArray(game.tipo) ? game.tipo : [game.tipo]),
+            ...(Array.isArray(game.caracteristicas) ? game.caracteristicas : [game.caracteristicas]),
+            game.descripcion || ''
+        ].filter(Boolean).join(' '));
+
+        return selectedValues.every(val => {
+            const keywords = TAG_KEYWORDS[val] || [val];
+            return keywords.some(kw => gameText.includes(normalizeText(kw)));
+        });
+    }
+
+    function aplicarFiltrosYOrden(games) {
+        let result = games.filter(game => {
+            // Búsqueda por texto (respaldo si el API/CheapShark no filtró)
+            if (currentFilters.q) {
+                const q = normalizeText(currentFilters.q);
+                const titulo = normalizeText(game.titulo);
+                if (!titulo.includes(q)) return false;
+            }
+
+            // Categoría superior
+            if (currentFilters.genero) {
+                const generoNorm = normalizeText(currentFilters.genero);
+                const cats = (game.categorias || []).map(normalizeText);
+                if (cats.length > 0 && !cats.some(c => c.includes(generoNorm))) {
+                    return false;
+                }
+            }
+
+            // Checkboxes del sidebar
+            if (!matchesPrice(game)) return false;
+            if (!matchesTags(game, currentFilters.types)) return false;
+            if (!matchesTags(game, currentFilters.features)) return false;
+
+            return true;
+        });
+
+        // Ordenamiento acorde a los <option> de store.html
+        if (currentFilters.orden === 'price-low') {
+            result.sort((a, b) => Number(a.precio_final) - Number(b.precio_final));
+        } else if (currentFilters.orden === 'price-high') {
+            result.sort((a, b) => Number(b.precio_final) - Number(a.precio_final));
+        } else if (currentFilters.orden === 'name') {
+            result.sort((a, b) => String(a.titulo).localeCompare(String(b.titulo)));
+        }
+
+        return result;
+    }
 
     async function cargarYRenderizarTienda() {
-        const games = await fetchGamesFromAPI(currentFilters);
-        const sections = storeMain.querySelectorAll('.store__grid');
+        const apiParams = {
+            q: currentFilters.q,
+            genero: currentFilters.genero,
+            max: getMaxPriceForAPI(),
+            orden: currentFilters.orden
+        };
+
+        const rawGames = await fetchGamesFromAPI(apiParams);
+        const filteredGames = aplicarFiltrosYOrden(rawGames);
+
+        const sections = Array.from(storeMain.querySelectorAll('.store__section'));
         if (!sections.length) return;
 
-        const ofertas = games.filter(g => g.descuento > 0);
-        sections.forEach((grid, index) => {
-            const isOfferSection = grid.closest('#ofertas-especiales') !== null;
-            const sourceList = isOfferSection && ofertas.length > 0 ? ofertas : games;
+        const hasActiveFilter = Boolean(
+            currentFilters.q ||
+            currentFilters.genero ||
+            currentFilters.prices.length ||
+            currentFilters.types.length ||
+            currentFilters.features.length
+        );
+
+        // Si hay filtros activos, mostramos todos los resultados en la primera sección y ocultamos las demás
+        if (hasActiveFilter) {
+            sections.forEach((section, index) => {
+                const grid = section.querySelector('.store__grid');
+                if (index === 0) {
+                    section.hidden = false;
+                    if (!filteredGames.length) {
+                        grid.innerHTML = `
+                            <p style="grid-column: 1 / -1; color: #8f98a0; padding: 16px 0;">
+                                No se encontraron videojuegos que coincidan con los filtros seleccionados.
+                            </p>
+                        `;
+                    } else {
+                        grid.replaceChildren(...filteredGames.map(g => renderGameCard(g)));
+                    }
+                } else {
+                    section.hidden = true;
+                }
+            });
+            return;
+        }
+
+        // Vista normal sin filtros: repartir por secciones como antes
+        const ofertas = filteredGames.filter(g => g.descuento > 0);
+        sections.forEach((section, index) => {
+            section.hidden = false;
+            const grid = section.querySelector('.store__grid');
+            if (!grid) return;
+
+            const isOfferSection = section.id === 'ofertas-especiales';
+            const sourceList = isOfferSection && ofertas.length > 0 ? ofertas : filteredGames;
             const start = isOfferSection ? 0 : (index * 3) % Math.max(1, sourceList.length);
             const slice = sourceList.slice(start, start + 6);
             grid.replaceChildren(...slice.map(g => renderGameCard(g)));
         });
     }
 
+    // 1. Buscador
     const searchForm = storeMain.querySelector('.store__search');
     const searchInput = storeMain.querySelector('#store-search');
     if (searchForm && searchInput) {
@@ -287,6 +429,7 @@ async function initStorePage() {
         });
     }
 
+    // 2. Categorías superiores
     const categoryLinks = storeMain.querySelectorAll('.store__category');
     const categoryMap = {
         all: '',
@@ -308,10 +451,33 @@ async function initStorePage() {
         });
     });
 
+    // 3. Ordenamiento
     const sortSelect = storeMain.querySelector('.store__sort');
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             currentFilters.orden = sortSelect.value;
+            cargarYRenderizarTienda();
+        });
+    }
+
+    // 4. Checkboxes del sidebar (Precio, Tipo de juego y Características)
+    const sidebar = storeMain.querySelector('.store__sidebar');
+    if (sidebar) {
+        sidebar.addEventListener('change', (e) => {
+            if (e.target.type !== 'checkbox') return;
+
+            currentFilters.prices = Array.from(
+                sidebar.querySelectorAll('input[name="price"]:checked')
+            ).map(cb => cb.value);
+
+            currentFilters.types = Array.from(
+                sidebar.querySelectorAll('input[name="type"]:checked')
+            ).map(cb => cb.value);
+
+            currentFilters.features = Array.from(
+                sidebar.querySelectorAll('input[name="features"]:checked')
+            ).map(cb => cb.value);
+
             cargarYRenderizarTienda();
         });
     }
