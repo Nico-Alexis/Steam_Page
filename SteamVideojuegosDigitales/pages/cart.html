@@ -1,210 +1,406 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Revisa los videojuegos seleccionados y el resumen de tu compra.">
+
     <title>Steam | Carrito de compras</title>
 
+    <meta name="description" content="Revisa los videojuegos de tu carrito, consulta el total estimado y continúa con el pago.">
+    <meta name="author" content="Steam">
+    <meta name="robots" content="noindex, follow">
+
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
-        type="image/x-icon">
+        type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../css/styles.css">
 </head>
+
 <body>
+
     <!-- HEADER -->
+
     <header class="header">
+
         <div class="header__container">
-            <a href="../index.html" class="header__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
             </a>
 
             <nav class="header__nav" aria-label="Navegacion principal">
+
                 <ul class="header__menu">
-                    <li><a href="../index.html" class="header__link">Inicio</a></li>
-                    <li><a href="store.html" class="header__link">Tienda</a></li>
-                    <li><a href="community.html" class="header__link">Comunidad</a></li>
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link">BIBLIOTECA</a></li>
                 </ul>
+
             </nav>
 
             <div class="header__actions">
-                <a href="cart.html" class="header__cart" aria-current="page">Carrito</a>
+
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
+                </a>
+
                 <div class="header__account">
                     <a href="login.html" class="header__account-link">Iniciar sesion</a>
-                    <a href="register.html" class="header__account-link">Registrarse</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
                 </div>
-                <div class="header__profile" hidden>
-                    <img src="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/avatars/ee/eea4b4e6a6f9a4b4f7f4f4f4f4f4f4f4f4f4f4.jpg" alt="Avatar del usuario" class="header__avatar">
-                    <a href="../pages/profile.html" class="header__username">Username</a>
-                </div>
+
+                <a href="profile.html" class="header__profile" hidden>
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
+
             </div>
+
         </div>
+
     </header>
 
+
+
     <!-- MAIN -->
+
     <main class="cart">
+
         <div class="cart__container">
-            <nav class="cart__breadcrumb" aria-label="Ruta de navegacion">
+
+            <!-- BREADCRUMB -->
+
+            <nav class="cart__breadcrumb" aria-label="Ruta de navegación">
                 <a href="../index.html">Inicio</a>
-                <span aria-hidden="true">/</span>
-                <a href="store.html">Tienda</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Carrito</span>
             </nav>
 
+
+            <!-- ENCABEZADO -->
+
             <header class="cart__header">
-                <div>
-                    <p class="cart__eyebrow">TU SELECCION</p>
-                    <h1 class="cart__title">Carrito de compras</h1>
-                    <p class="cart__subtitle">Revisa tus videojuegos antes de continuar.</p>
-                </div>
-                <a href="store.html" class="button button--secondary">Seguir comprando</a>
+                <h1 class="cart__title">Tu carrito de compras</h1>
+                <p class="cart__subtitle">Revisa tus videojuegos antes de continuar con el pago.</p>
             </header>
 
-            <!-- CART CONTENT: JavaScript podra actualizar productos, cantidades y totales. -->
+
+            <!-- DISTRIBUCION -->
+
             <div class="cart__layout" data-cart-content>
-                <section class="cart__products" aria-labelledby="cart-products-title">
-                    <div class="cart__section-heading">
-                        <h2 class="cart__section-title" id="cart-products-title">Tus videojuegos</h2>
-                        <span class="cart__item-count" data-cart-count>3 productos</span>
+
+                <!-- COLUMNA PRINCIPAL -->
+
+                <div class="cart__main">
+
+                    <!-- PRODUCTOS -->
+
+                    <section class="panel" aria-labelledby="cart-products-title">
+
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="cart-products-title">Tus videojuegos</h2>
+                            <span class="panel__count" data-cart-items-count>3</span>
+                        </header>
+
+                        <div class="panel__body panel__body--flush">
+
+                            <article class="cart-item" data-cart-item data-game-id="gta-vi-ultimate" data-price="99.99">
+
+                                <a href="game-details.html" class="cart-item__image-link" aria-label="Ver detalles de Grand Theft Auto VI: Ultimate Edition">
+                                    <img src="../assets/images/games/gta6-card.jpg" alt="Portada de Grand Theft Auto VI: Ultimate Edition" class="cart-item__image" width="184" height="86">
+                                </a>
+
+                                <div class="cart-item__info">
+                                    <h3 class="cart-item__title"><a href="game-details.html">Grand Theft Auto VI: Ultimate Edition</a></h3>
+                                    <p class="cart-item__tags">
+                                        <span class="cart-item__tag">Acción</span>
+                                        <span class="cart-item__tag">Aventura</span>
+                                    </p>
+                                    <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Grand Theft Auto VI: Ultimate Edition del carrito">Eliminar</button>
+                                </div>
+
+                                <div class="cart-item__price">
+                                    <span class="cart-item__prices">
+                                        <span class="cart-item__price-current">$99.99</span>
+                                    </span>
+                                </div>
+
+                            </article>
+
+                            <article class="cart-item" data-cart-item data-game-id="381210" data-price="8.00" data-old-price="19.99">
+
+                                <a href="store.html#game-381210" class="cart-item__image-link" aria-label="Ver detalles de Dead by Daylight">
+                                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg" alt="Portada de Dead by Daylight" class="cart-item__image" width="184" height="86">
+                                </a>
+
+                                <div class="cart-item__info">
+                                    <h3 class="cart-item__title"><a href="store.html#game-381210">Dead by Daylight</a></h3>
+                                    <p class="cart-item__tags">
+                                        <span class="cart-item__tag">Terror</span>
+                                        <span class="cart-item__tag">Multijugador</span>
+                                    </p>
+                                    <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Dead by Daylight del carrito">Eliminar</button>
+                                </div>
+
+                                <div class="cart-item__price">
+                                    <span class="cart-item__discount">-60%</span>
+                                    <span class="cart-item__prices">
+                                        <span class="cart-item__price-old">$19.99</span>
+                                        <span class="cart-item__price-current cart-item__price-current--discounted">$8.00</span>
+                                    </span>
+                                </div>
+
+                            </article>
+
+                            <article class="cart-item" data-cart-item data-game-id="3764200" data-price="69.99">
+
+                                <a href="store.html#game-3764200" class="cart-item__image-link" aria-label="Ver detalles de Resident Evil Requiem">
+                                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172" alt="Portada de Resident Evil Requiem" class="cart-item__image" width="184" height="86">
+                                </a>
+
+                                <div class="cart-item__info">
+                                    <h3 class="cart-item__title"><a href="store.html#game-3764200">Resident Evil Requiem</a></h3>
+                                    <p class="cart-item__tags">
+                                        <span class="cart-item__tag">Terror</span>
+                                        <span class="cart-item__tag">Supervivencia</span>
+                                    </p>
+                                    <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Resident Evil Requiem del carrito">Eliminar</button>
+                                </div>
+
+                                <div class="cart-item__price">
+                                    <span class="cart-item__prices">
+                                        <span class="cart-item__price-current">$69.99</span>
+                                    </span>
+                                </div>
+
+                            </article>
+
+                            <!-- Estado vacío: JavaScript lo muestra cuando no quedan productos. -->
+
+                            <div class="cart-empty" data-cart-empty hidden>
+                                <h3 class="cart-empty__title">Tu carrito está vacío</h3>
+                                <p class="cart-empty__description">Todavía no agregaste videojuegos. Explora la tienda y encuentra tu próxima aventura.</p>
+                                <a href="store.html" class="button">Explorar videojuegos</a>
+                            </div>
+
+                            <div class="cart__footer">
+                                <a href="store.html" class="button button--secondary">Seguir comprando</a>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECOMENDADOS -->
+
+                    <section class="panel" aria-labelledby="cart-recommended-title">
+
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="cart-recommended-title">Videojuegos recomendados</h2>
+                        </header>
+
+                        <div class="panel__body cart-recommended">
+
+                        <article class="game-card game-card--catalog" data-game-id="1174180" data-price="59.99">
+                            <a href="store.html#game-1174180" class="game-card__link">
+                                <div class="game-card__image-container">
+                                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="game-card__image" loading="lazy">
+                                </div>
+                                <div class="game-card__content">
+                                    <h3 class="game-card__title">Red Dead Redemption 2</h3>
+                                    <div class="game-card__tags">
+                                        <span class="game-card__tag">Aventura</span>
+                                        <span class="game-card__tag">Mundo abierto</span>
+                                    </div>
+                                    <div class="game-card__footer">
+                                        <span class="game-card__price">$59.99</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        <article class="game-card game-card--catalog" data-game-id="4080220" data-price="69.99">
+                            <a href="store.html#game-4080220" class="game-card__link">
+                                <div class="game-card__image-container">
+                                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1796407205" alt="EA SPORTS FC 27" class="game-card__image" loading="lazy">
+                                </div>
+                                <div class="game-card__content">
+                                    <h3 class="game-card__title">EA SPORTS FC 27</h3>
+                                    <div class="game-card__tags">
+                                        <span class="game-card__tag">Deportes</span>
+                                        <span class="game-card__tag">Fútbol</span>
+                                    </div>
+                                    <div class="game-card__footer">
+                                        <span class="game-card__price">$69.99</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        <article class="game-card game-card--catalog" data-game-id="1817070" data-price="59.99">
+                            <a href="store.html#game-1817070" class="game-card__link">
+                                <div class="game-card__image-container">
+                                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg" alt="Marvel's Spider-Man Remastered" class="game-card__image" loading="lazy">
+                                </div>
+                                <div class="game-card__content">
+                                    <h3 class="game-card__title">Marvel's Spider-Man Remastered</h3>
+                                    <div class="game-card__tags">
+                                        <span class="game-card__tag">Acción</span>
+                                        <span class="game-card__tag">Superhéroes</span>
+                                    </div>
+                                    <div class="game-card__footer">
+                                        <span class="game-card__price">$59.99</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RESUMEN -->
+
+                <aside class="panel cart-summary" aria-labelledby="cart-summary-title">
+
+                    <header class="panel__header">
+                        <h2 class="panel__title" id="cart-summary-title">Resumen de compra</h2>
+                    </header>
+
+                    <div class="panel__body">
+
+                        <dl class="cart-summary__lines">
+
+                            <div class="cart-summary__line">
+                                <dt>Productos</dt>
+                                <dd data-summary-subtotal>$189.97</dd>
+                            </div>
+
+                            <div class="cart-summary__line">
+                                <dt>Descuentos</dt>
+                                <dd class="cart-summary__discount" data-summary-discount>-$11.99</dd>
+                            </div>
+
+                            <div class="cart-summary__line">
+                                <dt>Entrega</dt>
+                                <dd>Digital, a tu biblioteca</dd>
+                            </div>
+
+                        </dl>
+
+                        <p class="cart-summary__total">
+                            <span class="cart-summary__total-label">Total estimado</span>
+                            <strong class="cart-summary__total-amount" data-summary-total>$177.98</strong>
+                        </p>
+
+                        <p class="cart-summary__note">Los precios se muestran en dólares estadounidenses (USD).</p>
+
+                        <div class="cart-summary__actions">
+
+                            <!-- Caso base: botón de pago deshabilitado y botones de login y registro. -->
+
+                            <div class="cart-summary__guest" data-auth-guest>
+
+                                <button type="button" class="cart-summary__checkout" disabled aria-disabled="true">Continuar con el pago</button>
+
+                                <div class="auth-prompt">
+
+                                    <p class="auth-prompt__text">
+                                        Inicia sesión o crea una cuenta para pagar tus videojuegos.
+                                    </p>
+
+                                    <div class="auth-prompt__actions">
+                                        <a href="login.html" class="button auth-prompt__button">Iniciar sesión</a>
+                                        <a href="register.html" class="button button--secondary auth-prompt__button">Registrarse</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Caso con usuario: solo el botón de pago habilitado. -->
+
+                            <div class="cart-summary__user" data-auth-user hidden>
+                                <button type="button" class="cart-summary__checkout" data-action="checkout">Continuar con el pago</button>
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <article class="cart-item" data-cart-item data-game-id="1091500">
-                        <a href="game-details.html" class="cart-item__image-link" aria-label="Ver detalles de Cyberpunk 2077">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Portada de Cyberpunk 2077" class="cart-item__image">
-                        </a>
-                        <div class="cart-item__information">
-                            <div>
-                                <h3 class="cart-item__title"><a href="game-details.html">Cyberpunk 2077</a></h3>
-                                <p class="cart-item__category">RPG · Mundo abierto · Accion</p>
-                            </div>
-                            <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Cyberpunk 2077 del carrito">Eliminar</button>
-                        </div>
-                        <div class="cart-item__quantity">
-                            <label class="cart-item__label" for="quantity-cyberpunk">Cantidad</label>
-                            <div class="cart-item__quantity-control">
-                                <button type="button" class="cart-item__quantity-button" data-action="decrease-quantity" aria-label="Disminuir cantidad de Cyberpunk 2077">−</button>
-                                <input type="number" id="quantity-cyberpunk" class="cart-item__quantity-input" value="1" min="1" max="99" data-item-quantity aria-label="Cantidad de Cyberpunk 2077">
-                                <button type="button" class="cart-item__quantity-button" data-action="increase-quantity" aria-label="Aumentar cantidad de Cyberpunk 2077">+</button>
-                            </div>
-                        </div>
-                        <div class="cart-item__price">
-                            <span class="cart-item__price-label">Precio</span>
-                            <strong data-item-price="$59.99">$59.99</strong>
-                        </div>
-                    </article>
-
-                    <article class="cart-item" data-cart-item data-game-id="1245620">
-                        <a href="game-details.html" class="cart-item__image-link" aria-label="Ver detalles de Elden Ring">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Portada de Elden Ring" class="cart-item__image">
-                        </a>
-                        <div class="cart-item__information">
-                            <div>
-                                <h3 class="cart-item__title"><a href="game-details.html">Elden Ring</a></h3>
-                                <p class="cart-item__category">RPG · Fantasia · Accion</p>
-                            </div>
-                            <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Elden Ring del carrito">Eliminar</button>
-                        </div>
-                        <div class="cart-item__quantity">
-                            <label class="cart-item__label" for="quantity-elden-ring">Cantidad</label>
-                            <div class="cart-item__quantity-control">
-                                <button type="button" class="cart-item__quantity-button" data-action="decrease-quantity" aria-label="Disminuir cantidad de Elden Ring">−</button>
-                                <input type="number" id="quantity-elden-ring" class="cart-item__quantity-input" value="1" min="1" max="99" data-item-quantity aria-label="Cantidad de Elden Ring">
-                                <button type="button" class="cart-item__quantity-button" data-action="increase-quantity" aria-label="Aumentar cantidad de Elden Ring">+</button>
-                            </div>
-                        </div>
-                        <div class="cart-item__price">
-                            <span class="cart-item__price-label">Precio</span>
-                            <strong data-item-price="$39.99">$39.99</strong>
-                        </div>
-                    </article>
-
-                    <article class="cart-item" data-cart-item data-game-id="1145360">
-                        <a href="game-details.html" class="cart-item__image-link" aria-label="Ver detalles de Hades">
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg" alt="Portada de Hades" class="cart-item__image">
-                        </a>
-                        <div class="cart-item__information">
-                            <div>
-                                <h3 class="cart-item__title"><a href="game-details.html">Hades</a></h3>
-                                <p class="cart-item__category">Accion · Roguelike · Indie</p>
-                            </div>
-                            <button type="button" class="cart-item__remove" data-action="remove-item" aria-label="Eliminar Hades del carrito">Eliminar</button>
-                        </div>
-                        <div class="cart-item__quantity">
-                            <label class="cart-item__label" for="quantity-hades">Cantidad</label>
-                            <div class="cart-item__quantity-control">
-                                <button type="button" class="cart-item__quantity-button" data-action="decrease-quantity" aria-label="Disminuir cantidad de Hades">−</button>
-                                <input type="number" id="quantity-hades" class="cart-item__quantity-input" value="1" min="1" max="99" data-item-quantity aria-label="Cantidad de Hades">
-                                <button type="button" class="cart-item__quantity-button" data-action="increase-quantity" aria-label="Aumentar cantidad de Hades">+</button>
-                            </div>
-                        </div>
-                        <div class="cart-item__price">
-                            <span class="cart-item__price-label">Precio</span>
-                            <strong data-item-price="$24.99">$24.99</strong>
-                        </div>
-                    </article>
-
-                    <!-- Estado vacio: JavaScript debera mostrarlo cuando no existan productos. -->
-                    <div class="cart-empty" data-cart-empty hidden>
-                        <div class="cart-empty__icon" aria-hidden="true">🛒</div>
-                        <h2 class="cart-empty__title">Tu carrito esta vacio</h2>
-                        <p class="cart-empty__description">Todavia no agregaste videojuegos. Explora la tienda y encuentra tu proxima aventura.</p>
-                        <a href="store.html" class="button">Explorar videojuegos</a>
-                    </div>
-                </section>
-
-                <aside class="cart-summary" aria-labelledby="cart-summary-title">
-                    <h2 class="cart-summary__title" id="cart-summary-title">Resumen de compra</h2>
-                    <div class="cart-summary__line">
-                        <span>Productos</span>
-                        <span data-summary-subtotal>$124.97</span>
-                    </div>
-                    <div class="cart-summary__line">
-                        <span>Descuentos</span>
-                        <span class="cart-summary__discount" data-summary-discount>-$0.00</span>
-                    </div>
-                    <div class="cart-summary__line">
-                        <span>Entrega</span>
-                        <span class="cart-summary__free">Gratis</span>
-                    </div>
-                    <div class="cart-summary__total">
-                        <span>Total estimado</span>
-                        <strong data-summary-total>$124.97</strong>
-                    </div>
-                    <p class="cart-summary__note">Los precios se muestran en dolares estadounidenses (USD).</p>
-                    <button type="button" class="button cart-summary__checkout" data-action="checkout">Continuar al pago</button>
-                    <a href="store.html" class="cart-summary__continue">Seguir explorando la tienda</a>
-                    <div class="cart-summary__security">
-                        <span class="cart-summary__security-icon" aria-hidden="true">✓</span>
-                        <p>Compra segura y acceso a tus videojuegos desde tu biblioteca.</p>
-                    </div>
                 </aside>
+
             </div>
+
         </div>
+
     </main>
 
+
     <!-- FOOTER -->
+
     <footer class="footer">
+
         <div class="footer__container">
+
             <div class="footer__info">
-                <a href="../index.html" class="footer__logo">STEAM</a>
-                <p class="footer__description">Tu destino para descubrir, comprar y disfrutar videojuegos.</p>
+
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
+                </a>
+
+                <p class="footer__description">
+                    Tu destino para descubrir, comprar y disfrutar videojuegos.
+                </p>
+
             </div>
+
             <nav class="footer__nav" aria-label="Navegacion del pie de pagina">
+
                 <a href="../index.html" class="footer__link">Inicio</a>
+
                 <a href="store.html" class="footer__link">Tienda</a>
+
                 <a href="community.html" class="footer__link">Comunidad</a>
-                <a href="contact.html" class="footer__link">Contacto</a>
+
+                <a href="library.html" class="footer__link">Biblioteca</a>
+
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
+
             </nav>
+
         </div>
+
         <div class="footer__copyright">
+
             <p>&copy; 2026 Steam. Todos los derechos reservados.</p>
+
         </div>
+
     </footer>
 
-    <!-- JavaScript: conectar controles de cantidad, eliminacion, totales y estado vacio. -->
+    <!-- JavaScript (a cargo del compañero):
+         - Sesion: agregar hidden a todo [data-auth-guest] y quitarlo de todo [data-auth-user] al iniciar sesion (y al reves al cerrarla).
+         - Productos: [data-cart-item] con data-game-id, data-price y, si hay oferta, data-old-price. El boton [data-action="remove-item"] elimina el producto.
+         - Totales: [data-summary-subtotal], [data-summary-discount], [data-summary-total] y [data-cart-items-count]; el contador del header es [data-cart-count].
+         - Si no quedan productos, mostrar [data-cart-empty] y deshabilitar el boton [data-action="checkout"].
+    -->
+
 </body>
 </html>

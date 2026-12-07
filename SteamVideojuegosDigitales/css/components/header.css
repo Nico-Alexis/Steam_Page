@@ -1,9 +1,23 @@
 /*===== HEADER =====*/
+/* Header fijo con efecto glassmorphism (backdrop-filter). */
+/* En pantallas de hasta 900px deja de ser sticky porque se parte en varias filas. */
 .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
     width: 100%;
-    background-color: var(--color-primary);
-    border-bottom: 1px solid var(--border-color);
+    background-color: var(--glass-background);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid rgba(102, 192, 244, 0.14);
     box-shadow: var(--shadow-medium);
+}
+
+/* Si el navegador no soporta backdrop-filter, el fondo pasa a ser casi opaco. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .header {
+        background-color: var(--glass-background-solid);
+    }
 }
 
 .header__container {
@@ -23,13 +37,6 @@
     align-items: center;
     gap: var(--spacing-small);
     flex-shrink: 0;
-}
-
-/* Regla de compatibilidad temporal para paginas con el logo antiguo. */
-/* Se elimina cuando todas las paginas usen el header nuevo. */
-.header__logo img {
-    width: 150px;
-    height: auto;
 }
 
 .header__logo .header__logo-image {
@@ -57,24 +64,44 @@
     gap: var(--spacing-small);
 }
 
+/* El subrayado se dibuja con ::after y esta oculto (scaleX(0)) por defecto. */
+/* Asi solo se ve la barra del enlace activo y no hay barras grises en los demas. */
 .header__link {
+    position: relative;
     display: block;
     padding: var(--spacing-small) var(--spacing-medium);
-    border-bottom: 2px solid transparent;
     color: var(--color-text-nav);
     font-size: var(--font-size-menu);
     font-weight: 500;
     letter-spacing: 0.5px;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast);
 }
 
-.header__link:hover {
+.header__link::after {
+    content: "";
+    position: absolute;
+    right: var(--spacing-medium);
+    bottom: 0;
+    left: var(--spacing-medium);
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+.header__link:hover,
+.header__link:focus-visible {
     color: var(--color-text-white);
 }
 
 .header__link--active {
     color: var(--color-text-white);
-    border-bottom-color: var(--color-accent);
+}
+
+.header__link--active::after {
+    transform: scaleX(1);
+    animation: header-underline 0.35s ease-out both;
 }
 
 /*===== ACCIONES =====*/
@@ -86,10 +113,11 @@
 
 /*===== BOTON DEL CARRITO =====*/
 .header__cart {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: var(--spacing-small);
-    padding: var(--spacing-small) var(--spacing-medium);
+    min-height: 36px;
+    padding: 0 var(--spacing-medium);
     border-radius: 2px;
     background: var(--gradient-green);
     color: var(--color-text-white);
@@ -144,6 +172,12 @@
     text-align: center;
 }
 
+/* Cuando JavaScript cambie la cantidad, basta con agregar la clase */
+/* header__cart-count--bump y quitarla al terminar la animacion. */
+.header__cart-count--bump {
+    animation: header-bump 0.4s ease-out;
+}
+
 /*===== CUENTA =====*/
 .header__account {
     display: flex;
@@ -152,12 +186,15 @@
 }
 
 .header__account-link {
-    padding: 6px var(--spacing-medium);
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 var(--spacing-medium);
     border: 1px solid transparent;
     border-radius: 2px;
     color: var(--color-text-nav);
     font-size: var(--font-size-menu);
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .header__account-link:hover {
@@ -201,8 +238,47 @@
     font-weight: 700;
 }
 
+/*===== ANIMACIONES =====*/
+@keyframes header-underline {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+@keyframes header-bump {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header__link--active::after,
+    .header__cart-count--bump {
+        animation: none;
+    }
+}
+
 /*===== RESPONSIVE =====*/
 @media (max-width: 900px) {
+    .header {
+        position: relative;
+    }
+
     .header__container {
         flex-wrap: wrap;
         padding: var(--spacing-medium) var(--spacing-large);
@@ -245,8 +321,13 @@
         font-size: var(--font-size-small);
     }
 
+    .header__link::after {
+        right: var(--spacing-small);
+        left: var(--spacing-small);
+    }
+
     .header__account-link {
-        padding: 6px var(--spacing-small);
+        padding: 0 var(--spacing-small);
         font-size: var(--font-size-small);
     }
 }
@@ -259,6 +340,7 @@ Clases utiles cuando se incorpore JavaScript:
 "header__avatar" Avatar del usuario (muestra su inicial).
 "header__username" Nombre del usuario.
 "header__cart-count" Cantidad de productos (atributo data-cart-count).
+"header__cart-count--bump" Animacion al cambiar la cantidad del carrito.
 
 Cuando el usuario inicie sesion, JavaScript debera agregar el atributo hidden
 a header__account y quitarlo de header__profile.

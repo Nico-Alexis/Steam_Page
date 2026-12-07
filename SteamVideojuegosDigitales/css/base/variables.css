@@ -42,6 +42,8 @@
     /*===== DEGRADADOS =====*/
     --gradient-green: linear-gradient(to right, #75b022 5%, #588a1b 95%);
     --gradient-green-hover: linear-gradient(to right, #8ed629 5%, #6aa621 95%);
+    --gradient-blue: linear-gradient(to right, #47bfff 5%, #1a44c2 95%);
+    --gradient-blue-hover: linear-gradient(to right, #6fd0ff 5%, #2a5ae0 95%);
 
     /*===== TIPOGRAFIA =====*/
     --font-family: "Roboto", Arial, sans-serif;
@@ -85,5 +87,24 @@
 
     /*===== DIMENSIONES =====*/
     --container-width: 1200px;
-    --header-height: 80px;
+    --header-height: 64px;
+    --control-height: 40px;
+    --page-title-size: var(--font-size-xl);
+
+    /*===== CAPAS Y EFECTO GLASS =====*/
+    --z-header: 100;
+    --z-sticky: 50;
+    --glass-background: rgba(23, 26, 33, 0.72);
+    --glass-background-solid: rgba(23, 26, 33, 0.96);
+    --glass-blur: blur(14px) saturate(140%);
+
+    /* Distancia a la que se pegan los elementos sticky de cada pagina. */
+    /* Es igual a la altura del header fijo; en pantallas chicas el header no se fija. */
+    --sticky-top: var(--header-height);
+}
+
+@media (max-width: 900px) {
+    :root {
+        --sticky-top: 0px;
+    }
 }
