@@ -2,24 +2,27 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Steam | Comunidad</title>
 
-    <meta name="description" content="Conecta con otros jugadores, descubre comunidades y comparte tus experiencias de videojuegos.">
+    <meta name="description" content="Lee reseñas de otros jugadores, comparte tu opinión sobre los juegos de tu biblioteca y descubre grupos de la comunidad.">
+    <meta name="author" content="Steam">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Comunidad | Steam">
+    <meta property="og:description" content="Reseñas, amigos y grupos de la comunidad de Steam.">
+    <meta property="og:type" content="website">
 
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
-        type="image/x-icon">
+        type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/styles.css">
-
 </head>
 
 <body>
@@ -27,35 +30,49 @@
     <!-- HEADER -->
 
     <header class="header">
+
         <div class="header__container">
-            <a href="../index.html" class="header__logo">
-                <img src="https://cdn.cloudflare.steamstatic.com/store/about/logo_steam.svg" alt="Steam">
+
+            <a href="../index.html" class="header__logo" aria-label="Steam, ir al inicio">
+                <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="header__logo-image" width="36" height="36">
+                <span class="header__logo-text">STEAM</span>
             </a>
 
             <nav class="header__nav" aria-label="Navegacion principal">
 
                 <ul class="header__menu">
-                    <li><a href="../index.html" class="header__link">Inicio</a></li>
-                    <li><a href="store.html" class="header__link">Tienda</a></li>
-                    <li><a href="library.html" class="header__link">Biblioteca</a></li>
-                    <li><a href="community.html" class="header__link"> Comunidad</a></li>
+                    <li><a href="../index.html" class="header__link">INICIO</a></li>
+                    <li><a href="store.html" class="header__link">TIENDA</a></li>
+                    <li><a href="community.html" class="header__link header__link--active" aria-current="page">COMUNIDAD</a></li>
+                    <li><a href="library.html" class="header__link">BIBLIOTECA</a></li>
                 </ul>
+
             </nav>
 
             <div class="header__actions">
-                <a href="cart.html" class="header__cart">Carrito</a>
+
+                <a href="cart.html" class="header__cart" aria-label="Carrito de compras">
+                    <span class="header__cart-icon" aria-hidden="true"></span>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-count" data-cart-count>3</span>
+                </a>
 
                 <div class="header__account">
                     <a href="login.html" class="header__account-link">Iniciar sesion</a>
-                    <a href="register.html" class="header__account-link">Registrarse</a>
+                    <a href="register.html" class="header__account-link header__account-link--register">Registrarse</a>
                 </div>
 
-                <div class="header__profile" hidden>
-                    <a href="../pages/profile.html" class="header__username">Username</a>
-                </div>
+                <a href="profile.html" class="header__profile" hidden>
+                    <span class="header__avatar" aria-hidden="true">U</span>
+                    <span class="header__username">Username</span>
+                </a>
+
             </div>
+
         </div>
+
     </header>
+
 
 
     <!-- MAIN -->
@@ -64,436 +81,339 @@
 
         <div class="community__container">
 
+            <!-- BREADCRUMB -->
 
-            <!-- COMMUNITY HEADER -->
+            <nav class="community__breadcrumb" aria-label="Ruta de navegación">
+                <a href="../index.html">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Comunidad</span>
+            </nav>
 
-            <section class="community__header">
 
-                <div class="community__header-content">
+            <!-- PORTADA -->
 
-                    <span class="community__eyebrow">
-                        CONECTA CON OTROS JUGADORES
-                    </span>
+            <section class="community__hero" aria-labelledby="community-title">
 
-                    <h1 class="community__title">
-                        Comunidad
-                    </h1>
+                <img
+                    src="../assets/images/other/community-hero.jpg"
+                    alt=""
+                    class="community__hero-image"
+                    width="1200"
+                    height="400">
+
+                <div class="community__hero-content">
+
+                    <h1 class="community__title" id="community-title">Comunidad</h1>
 
                     <p class="community__description">
-                        Comparte tus experiencias, descubre nuevos videojuegos
-                        y conecta con jugadores de todo el mundo.
+                        Lee lo que opinan otros jugadores, comparte tus reseñas y encuentra grupos para jugar.
                     </p>
-
-                </div>
-
-
-                <div class="community__header-stat">
-
-                    <span class="community__header-number">
-                        125.4K
-                    </span>
-
-                    <span class="community__header-label">
-                        Jugadores registrados
-                    </span>
 
                 </div>
 
             </section>
 
 
-            <!-- COMMUNITY NAVIGATION -->
+            <!-- PESTAÑAS -->
 
-            <nav class="community__navigation" aria-label="Secciones de comunidad">
+            <nav class="community__tabs" aria-label="Secciones de la comunidad">
 
-                <a href="#activity" class="community__navigation-link community__navigation-link--active">
-                    Actividad
-                </a>
-
-                <a href="#friends" class="community__navigation-link">
-                    Amigos
-                </a>
-
-                <a href="#groups" class="community__navigation-link">
-                    Grupos
-                </a>
+                <ul class="community__tabs-list">
+                    <li><a href="#compartir" class="community__tab">Compartir</a></li>
+                    <li><a href="#resenas" class="community__tab">Reseñas</a></li>
+                    <li><a href="#amigos" class="community__tab">Amigos</a></li>
+                    <li><a href="#grupos" class="community__tab">Grupos</a></li>
+                </ul>
 
             </nav>
 
 
-            <!-- COMMUNITY LAYOUT -->
+            <!-- DISTRIBUCION -->
 
             <div class="community__layout">
 
-
-                <!-- MAIN COLUMN -->
+                <!-- COLUMNA PRINCIPAL -->
 
                 <div class="community__main">
 
+                    <!-- COMPARTIR CON LA COMUNIDAD -->
 
-                    <!-- CREATE POST -->
+                    <section class="panel community__section" id="compartir" aria-labelledby="compartir-title">
 
-                    <section class="community__create">
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="compartir-title">Comparte algo con la comunidad</h2>
+                        </header>
 
-                        <h2 class="community__section-title">
-                            Comparte algo con la comunidad
-                        </h2>
+                        <div class="panel__body">
 
+                            <!-- Caso base: sin cuenta o sin sesión iniciada (visible por defecto). -->
 
-                        <div class="community__create-content">
+                            <div class="auth-prompt" data-auth-guest>
 
-                            <div class="community__avatar community__avatar--user">
-                                U
+                                <h3 class="auth-prompt__title">Inicia sesión para participar</h3>
+
+                                <p class="auth-prompt__text">
+                                    Necesitas una cuenta para escribir reseñas y comentarios sobre los juegos de tu biblioteca.
+                                </p>
+
+                                <div class="auth-prompt__actions">
+                                    <a href="login.html" class="button auth-prompt__button">Iniciar sesión</a>
+                                    <a href="register.html" class="button button--secondary auth-prompt__button">Registrarse</a>
+                                </div>
+
                             </div>
 
+                            <!-- Caso con usuario: oculto hasta que JavaScript quite el atributo hidden. -->
 
-                            <textarea
-                                class="community__textarea"
-                                placeholder="¿Que estas jugando actualmente?"
-                                aria-label="Escribe una publicacion"
-                                maxlength="500"
-                                data-community-input></textarea>
+                            <form class="share" action="#" method="post" data-auth-user data-share-form hidden>
 
-                        </div>
+                                <input type="radio" name="tipo" id="share-type-review" value="resena" class="share__type-input share__type-input--review" checked>
+                                <input type="radio" name="tipo" id="share-type-comment" value="comentario" class="share__type-input share__type-input--comment">
 
+                                <div class="share__types">
+                                    <label for="share-type-review" class="share__type share__type--review">Reseña</label>
+                                    <label for="share-type-comment" class="share__type share__type--comment">Comentario</label>
+                                </div>
 
-                        <div class="community__create-footer">
+                                <div class="share__field">
+                                    <label for="share-game" class="share__label">Juego de tu biblioteca</label>
 
-                            <span class="community__character-count">
-                                Maximo 500 caracteres
-                            </span>
+                                    <select id="share-game" name="juego" class="share__select">
+                                        <option value="">Selecciona un juego</option>
+                                        <option value="bioshock-remastered">BioShock Remastered</option>
+                                        <option value="counter-strike-2">Counter-Strike 2</option>
+                                        <option value="cyberpunk-2077">Cyberpunk 2077</option>
+                                        <option value="far-cry-3">Far Cry 3</option>
+                                        <option value="grand-theft-auto-v">Grand Theft Auto V</option>
+                                        <option value="left-4-dead-2">Left 4 Dead 2</option>
+                                        <option value="mortal-kombat-1">Mortal Kombat 1</option>
+                                        <option value="the-last-of-us-part-ii-remastered">The Last of Us Part II Remastered</option>
+                                    </select>
+                                </div>
 
-                            <button
-                                type="button"
-                                class="community__button"
-                                data-action="create-post">
+                                <fieldset class="share__rating">
 
-                                Publicar
+                                    <legend class="share__legend">¿Recomiendas este juego?</legend>
 
-                            </button>
+                                    <div class="share__rating-options">
+
+                                        <input type="radio" name="recomendacion" id="share-rating-yes" value="si" class="share__rating-input share__rating-input--yes">
+                                        <label for="share-rating-yes" class="share__rating-label">
+                                            <span aria-hidden="true">👍</span> Sí, lo recomiendo
+                                        </label>
+
+                                        <input type="radio" name="recomendacion" id="share-rating-no" value="no" class="share__rating-input share__rating-input--no">
+                                        <label for="share-rating-no" class="share__rating-label">
+                                            <span aria-hidden="true">👎</span> No lo recomiendo
+                                        </label>
+
+                                    </div>
+
+                                </fieldset>
+
+                                <div class="share__field">
+                                    <label for="share-text" class="share__label">Tu mensaje</label>
+
+                                    <textarea
+                                        id="share-text"
+                                        name="texto"
+                                        class="share__textarea"
+                                        maxlength="800"
+                                        rows="5"
+                                        placeholder="Cuenta qué te pareció el juego."></textarea>
+                                </div>
+
+                                <div class="share__footer">
+                                    <p class="share__hint">Máximo 800 caracteres.</p>
+                                    <button type="submit" class="button">Publicar</button>
+                                </div>
+
+                            </form>
 
                         </div>
 
                     </section>
 
 
-                    <!-- ACTIVITY -->
+                    <!-- RESEÑAS -->
 
-                    <section class="community__activity" id="activity">
+                    <section class="panel community__section" id="resenas" aria-labelledby="resenas-title">
 
-                        <div class="community__section-header">
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="resenas-title">Reseñas de la comunidad</h2>
+                            <span class="panel__count">4</span>
+                        </header>
 
-                            <h2 class="community__section-title">
-                                Actividad reciente
-                            </h2>
+                        <div class="panel__body panel__body--flush">
 
+                            <!-- Reseña 1: Ezequiel Cutipa, negativa, Dead by Daylight -->
 
-                            <select
-                                class="community__select"
-                                aria-label="Filtrar actividad"
-                                data-community-filter>
+                            <article class="review">
 
-                                <option value="all">
-                                    Toda la actividad
-                                </option>
-
-                                <option value="friends">
-                                    Amigos
-                                </option>
-
-                                <option value="games">
-                                    Videojuegos
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <div class="community__feed">
-
-
-                            <!-- POST 1 -->
-
-                            <article
-                                class="community__post"
-                                data-post-type="games">
-
-                                <div class="community__post-header">
-
-                                    <div class="community__avatar community__avatar--blue">
-                                        M
-                                    </div>
-
-
-                                    <div class="community__post-user">
-
-                                        <h3 class="community__post-username">
-                                            MarcosGaming
-                                        </h3>
-
-                                        <span class="community__post-date">
-                                            Hace 15 minutos
-                                        </span>
-
-                                    </div>
-
+                                <div class="review__author">
+                                    <span class="avatar avatar--blue" aria-hidden="true">E</span>
+                                    <h3 class="review__name">Ezequiel Cutipa</h3>
                                 </div>
 
+                                <div class="review__body">
 
-                                <div class="community__post-content">
+                                    <div class="review__verdict">
+                                        <p class="review__rating review__rating--negative">
+                                            <span aria-hidden="true">👎</span> No recomendado
+                                        </p>
+                                        <p class="review__hours">656.8 h registradas</p>
+                                    </div>
 
-                                    <p class="community__post-text">
-                                        Finalmente termine mi primera partida de
-                                        Elden Ring. ¡Una experiencia increible!
+                                    <p class="review__date">
+                                        Publicada el <time datetime="2026-11-28">28 de noviembre de 2026</time>
                                     </p>
 
+                                    <p class="review__text">
+                                        esta mal echo.
+                                    </p>
 
-                                    <div class="community__post-game">
-
+                                    <div class="review__game">
                                         <img
-                                            src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
-                                            alt="Elden Ring"
-                                            class="community__post-game-image">
-
-                                        <div class="community__post-game-info">
-
-                                            <h4>
-                                                Elden Ring
-                                            </h4>
-
-                                            <span>
-                                                FromSoftware
-                                            </span>
-
-                                        </div>
-
+                                            src="https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg"
+                                            alt="Portada de Dead by Daylight"
+                                            class="review__game-image"
+                                            width="120"
+                                            height="56"
+                                            loading="lazy">
+                                        <p class="review__game-name">Dead by Daylight</p>
                                     </div>
-
-                                </div>
-
-
-                                <div class="community__post-actions">
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="like-post">
-
-                                        Me gusta
-
-                                        <span data-post-likes>
-                                            24
-                                        </span>
-
-                                    </button>
-
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="comment-post">
-
-                                        Comentar
-
-                                        <span>
-                                            8
-                                        </span>
-
-                                    </button>
 
                                 </div>
 
                             </article>
 
 
-                            <!-- POST 2 -->
+                            <!-- Reseña 2: usuario de prueba, negativa, GTA V -->
 
-                            <article
-                                class="community__post"
-                                data-post-type="friends">
+                            <article class="review">
 
-                                <div class="community__post-header">
-
-                                    <div class="community__avatar community__avatar--purple">
-                                        L
-                                    </div>
-
-
-                                    <div class="community__post-user">
-
-                                        <h3 class="community__post-username">
-                                            LauraPlay
-                                        </h3>
-
-                                        <span class="community__post-date">
-                                            Hace 1 hora
-                                        </span>
-
-                                    </div>
-
+                                <div class="review__author">
+                                    <span class="avatar avatar--orange" aria-hidden="true">C</span>
+                                    <h3 class="review__name">Charlie Kirk</h3>
                                 </div>
 
+                                <div class="review__body">
 
-                                <div class="community__post-content">
+                                    <div class="review__verdict">
+                                        <p class="review__rating review__rating--negative">
+                                            <span aria-hidden="true">👎</span> No recomendado
+                                        </p>
+                                        <p class="review__hours">60 min registradas</p>
+                                    </div>
 
-                                    <p class="community__post-text">
-                                        Hoy descubri un videojuego indie bastante
-                                        interesante. Definitivamente merece una oportunidad.
+                                    <p class="review__date">
+                                        Publicada el <time datetime="2026-12-03">3 de diciembre de 2026</time>
                                     </p>
 
-
-                                    <div class="community__post-game">
-
+                                    <p class="review__text">
+                                        Juego todo feo. Las armas no me gustan, en especial los Snipers.
+                                    </p>
+                                    <p class="review__text">
+                                        WE ARE CHARLIE KIIIIRK!!!
+                                    </p>
+                                    <div class="review__game">
                                         <img
-                                            src="https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
-                                            alt="Hollow Knight"
-                                            class="community__post-game-image">
-
-                                        <div class="community__post-game-info">
-
-                                            <h4>
-                                                Hollow Knight
-                                            </h4>
-
-                                            <span>
-                                                Team Cherry
-                                            </span>
-
-                                        </div>
-
+                                            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782"
+                                            alt="Portada de Grand Theft Auto V"
+                                            class="review__game-image"
+                                            width="120"
+                                            height="56"
+                                            loading="lazy">
+                                        <p class="review__game-name">Grand Theft Auto V</p>
                                     </div>
-
-                                </div>
-
-
-                                <div class="community__post-actions">
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="like-post">
-
-                                        Me gusta
-
-                                        <span data-post-likes>
-                                            16
-                                        </span>
-
-                                    </button>
-
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="comment-post">
-
-                                        Comentar
-
-                                        <span>
-                                            4
-                                        </span>
-
-                                    </button>
 
                                 </div>
 
                             </article>
 
 
-                            <!-- POST 3 -->
+                            <!-- Reseña 3: AxeIsvanies, positiva, Resident Evil Requiem -->
 
-                            <article
-                                class="community__post"
-                                data-post-type="games">
+                            <article class="review">
 
-                                <div class="community__post-header">
-
-                                    <div class="community__avatar community__avatar--green">
-                                        J
-                                    </div>
-
-
-                                    <div class="community__post-user">
-
-                                        <h3 class="community__post-username">
-                                            JuanFPS
-                                        </h3>
-
-                                        <span class="community__post-date">
-                                            Hace 3 horas
-                                        </span>
-
-                                    </div>
-
+                                <div class="review__author">
+                                    <span class="avatar avatar--green" aria-hidden="true">A</span>
+                                    <h3 class="review__name">AxeIsvanies</h3>
                                 </div>
 
+                                <div class="review__body">
 
-                                <div class="community__post-content">
+                                    <div class="review__verdict">
+                                        <p class="review__rating review__rating--positive">
+                                            <span aria-hidden="true">👍</span> Recomendado
+                                        </p>
+                                        <p class="review__hours">16,7 h registradas</p>
+                                    </div>
 
-                                    <p class="community__post-text">
-                                        Recomiendo Red Dead Redemption 2 a todos
-                                        los amantes de los mundos abiertos.
+                                    <p class="review__date">
+                                        Publicada el <time datetime="2026-11-30">30 de noviembre de 2026</time>
                                     </p>
 
+                                    <p class="review__text">
+                                       The Residents are too Evil 😈
+                                    </p>
 
-                                    <div class="community__post-game">
-
+                                    <div class="review__game">
                                         <img
-                                            src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
-                                            alt="Red Dead Redemption 2"
-                                            class="community__post-game-image">
-
-                                        <div class="community__post-game-info">
-
-                                            <h4>
-                                                Red Dead Redemption 2
-                                            </h4>
-
-                                            <span>
-                                                Rockstar Games
-                                            </span>
-
-                                        </div>
-
+                                            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172"
+                                            alt="Portada de Resident Evil Requiem"
+                                            class="review__game-image"
+                                            width="120"
+                                            height="56"
+                                            loading="lazy">
+                                        <p class="review__game-name">Resident Evil Requiem</p>
                                     </div>
-
-                                </div>
-
-
-                                <div class="community__post-actions">
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="like-post">
-
-                                        Me gusta
-
-                                        <span data-post-likes>
-                                            42
-                                        </span>
-
-                                    </button>
-
-
-                                    <button
-                                        type="button"
-                                        class="community__post-action"
-                                        data-action="comment-post">
-
-                                        Comentar
-
-                                        <span>
-                                            12
-                                        </span>
-
-                                    </button>
 
                                 </div>
 
                             </article>
 
+
+                            <!-- Reseña 4: Jeffrey67, positiva, GTA VI -->
+
+                            <article class="review">
+
+                                <div class="review__author">
+                                    <span class="avatar avatar--purple" aria-hidden="true">J</span>
+                                    <h3 class="review__name">Jeffrey67</h3>
+                                </div>
+
+                                <div class="review__body">
+
+                                    <div class="review__verdict">
+                                        <p class="review__rating review__rating--positive">
+                                            <span aria-hidden="true">👍</span> Recomendado
+                                        </p>
+                                        <p class="review__hours">67,7 h registradas</p>
+                                    </div>
+
+                                    <p class="review__date">
+                                        Publicada el <time datetime="2026-12-04">4 de diciembre de 2026</time>
+                                    </p>
+
+                                    <p class="review__text">
+                                        Muy buenas las Islas, proximamente nueva locación de las fiestas 🤤
+                                    </p>
+
+                                    <a href="game-details.html" class="review__game review__game--link">
+                                        <img
+                                            src="../assets/images/games/gta6-card.jpg"
+                                            alt="Portada de Grand Theft Auto VI"
+                                            class="review__game-image"
+                                            width="120"
+                                            height="56"
+                                            loading="lazy">
+                                        <span class="review__game-name">Grand Theft Auto VI: Ultimate Edition</span>
+                                    </a>
+
+                                </div>
+
+                            </article>
 
                         </div>
 
@@ -502,300 +422,134 @@
                 </div>
 
 
-                <!-- SIDEBAR -->
+                <!-- BARRA LATERAL -->
 
-                <aside class="community__sidebar">
+                <aside class="community__sidebar" aria-label="Amigos y grupos">
 
+                    <!-- AMIGOS -->
 
-                    <!-- FRIENDS -->
+                    <section class="panel community__section" id="amigos" aria-labelledby="amigos-title">
 
-                    <section class="community__sidebar-section" id="friends">
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="amigos-title">Amigos</h2>
+                            <span class="panel__count" data-auth-user hidden>4</span>
+                        </header>
 
-                        <div class="community__sidebar-header">
+                        <!-- Caso base: botones de login y registro. -->
 
-                            <h2 class="community__section-title">
-                                Amigos
-                            </h2>
+                        <div class="panel__body" data-auth-guest>
 
-                            <span class="community__sidebar-count">
-                                4
-                            </span>
+                            <div class="auth-prompt">
+
+                                <h3 class="auth-prompt__title">Todavía no ves a tus amigos</h3>
+
+                                <p class="auth-prompt__text">
+                                    Inicia sesión para ver quién está en línea y a qué juega.
+                                </p>
+
+                                <div class="auth-prompt__actions">
+                                    <a href="login.html" class="button auth-prompt__button">Iniciar sesión</a>
+                                    <a href="register.html" class="button button--secondary auth-prompt__button">Registrarse</a>
+                                </div>
+
+                            </div>
 
                         </div>
 
+                        <!-- Caso con usuario: lista de amigos, oculta hasta iniciar sesión. -->
 
-                        <div class="community__friends">
+                        <div class="panel__body panel__body--flush" data-auth-user hidden>
 
+                            <ul class="friends">
 
-                            <article class="community__friend">
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--online avatar--blue" aria-hidden="true">E</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Ezequiel Cutipa</p>
+                                        <p class="friend__status friend__status--online">En línea</p>
+                                    </div>
+                                </li>
 
-                                <div class="community__avatar community__avatar--blue">
-                                    M
-                                </div>
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--ingame avatar--green" aria-hidden="true">A</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">AxeIsvanies</p>
+                                        <p class="friend__status friend__status--ingame">Jugando a Resident Evil Requiem</p>
+                                    </div>
+                                </li>
 
-                                <div class="community__friend-info">
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--orange" aria-hidden="true">S</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Snow99</p>
+                                        <p class="friend__status">Desconectado</p>
+                                    </div>
+                                </li>
 
-                                    <h3 class="community__friend-name">
-                                        MarcosGaming
-                                    </h3>
+                                <li class="friend">
+                                    <span class="avatar avatar--small avatar--online avatar--purple" aria-hidden="true">I</span>
+                                    <div class="friend__info">
+                                        <p class="friend__name">Ignacio777</p>
+                                        <p class="friend__status friend__status--online">En línea</p>
+                                    </div>
+                                </li>
 
-                                    <span class="community__friend-status community__friend-status--online">
-                                        En linea
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__friend-button"
-                                    data-action="view-friend"
-                                    aria-label="Ver perfil de MarcosGaming">
-
-                                    Ver
-
-                                </button>
-
-                            </article>
-
-
-                            <article class="community__friend">
-
-                                <div class="community__avatar community__avatar--purple">
-                                    L
-                                </div>
-
-                                <div class="community__friend-info">
-
-                                    <h3 class="community__friend-name">
-                                        LauraPlay
-                                    </h3>
-
-                                    <span class="community__friend-status community__friend-status--online">
-                                        En linea
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__friend-button"
-                                    data-action="view-friend"
-                                    aria-label="Ver perfil de LauraPlay">
-
-                                    Ver
-
-                                </button>
-
-                            </article>
-
-
-                            <article class="community__friend">
-
-                                <div class="community__avatar community__avatar--green">
-                                    J
-                                </div>
-
-                                <div class="community__friend-info">
-
-                                    <h3 class="community__friend-name">
-                                        JuanFPS
-                                    </h3>
-
-                                    <span class="community__friend-status community__friend-status--offline">
-                                        Desconectado
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__friend-button"
-                                    data-action="view-friend"
-                                    aria-label="Ver perfil de JuanFPS">
-
-                                    Ver
-
-                                </button>
-
-                            </article>
-
-
-                            <article class="community__friend">
-
-                                <div class="community__avatar community__avatar--orange">
-                                    A
-                                </div>
-
-                                <div class="community__friend-info">
-
-                                    <h3 class="community__friend-name">
-                                        AlexGame
-                                    </h3>
-
-                                    <span class="community__friend-status community__friend-status--online">
-                                        En linea
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__friend-button"
-                                    data-action="view-friend"
-                                    aria-label="Ver perfil de AlexGame">
-
-                                    Ver
-
-                                </button>
-
-                            </article>
-
+                            </ul>
 
                         </div>
-
-
-                        <a href="profile.html" class="community__sidebar-link">
-                            Ver mi perfil
-                        </a>
 
                     </section>
 
 
-                    <!-- GROUPS -->
+                    <!-- GRUPOS DESTACADOS -->
 
-                    <section class="community__sidebar-section" id="groups">
+                    <section class="panel community__section" id="grupos" aria-labelledby="grupos-title">
 
-                        <div class="community__sidebar-header">
+                        <header class="panel__header">
+                            <h2 class="panel__title" id="grupos-title">Grupos destacados</h2>
+                            <span class="panel__count">3</span>
+                        </header>
 
-                            <h2 class="community__section-title">
-                                Grupos destacados
-                            </h2>
+                        <div class="panel__body panel__body--flush">
+
+                            <article class="group">
+                                <span class="group__avatar group__avatar--cyber" aria-hidden="true">CP</span>
+                                <div class="group__info">
+                                    <h3 class="group__name">Cyberpunk Players</h3>
+                                    <p class="group__members">4.218 miembros</p>
+                                    <p class="group__description">Builds, misiones y consejos para recorrer Night City.</p>
+                                </div>
+                            </article>
+
+                            <article class="group">
+                                <span class="group__avatar group__avatar--vice" aria-hidden="true">HV</span>
+                                <div class="group__info">
+                                    <h3 class="group__name">Los Herederos de Epstein</h3>
+                                    <p class="group__members">2.957 miembros</p>
+                                    <p class="group__description">Teorías, rumores y testigos de los archivos Epstein.</p>
+                                </div>
+                            </article>
+
+                            <article class="group">
+                                <span class="group__avatar group__avatar--port" aria-hidden="true">GP</span>
+                                <div class="group__info">
+                                    <h3 class="group__name">GTA VI Port</h3>
+                                    <p class="group__members">8.341 miembros</p>
+                                    <p class="group__description">Novedades sobre la llegada de GTA VI a PC.</p>
+                                </div>
+                            </article>
 
                         </div>
 
-
-                        <div class="community__groups">
-
-
-                            <article class="community__group">
-
-                                <div class="community__group-image community__group-image--blue">
-                                    ER
-                                </div>
-
-                                <div class="community__group-info">
-
-                                    <h3 class="community__group-name">
-                                        Elden Ring Community
-                                    </h3>
-
-                                    <span class="community__group-members">
-                                        12.450 integrantes
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__group-button"
-                                    data-action="join-group">
-
-                                    Unirse
-
-                                </button>
-
-                            </article>
-
-
-                            <article class="community__group">
-
-                                <div class="community__group-image community__group-image--orange">
-                                    CP
-                                </div>
-
-                                <div class="community__group-info">
-
-                                    <h3 class="community__group-name">
-                                        Cyberpunk Players
-                                    </h3>
-
-                                    <span class="community__group-members">
-                                        8.320 integrantes
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__group-button"
-                                    data-action="join-group">
-
-                                    Unirse
-
-                                </button>
-
-                            </article>
-
-
-                            <article class="community__group">
-
-                                <div class="community__group-image community__group-image--green">
-                                    ST
-                                </div>
-
-                                <div class="community__group-info">
-
-                                    <h3 class="community__group-name">
-                                        Indie Games Club
-                                    </h3>
-
-                                    <span class="community__group-members">
-                                        5.680 integrantes
-                                    </span>
-
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="community__group-button"
-                                    data-action="join-group">
-
-                                    Unirse
-
-                                </button>
-
-                            </article>
-
-
-                        </div>
-
-
-                        <a href="#groups" class="community__sidebar-link">
-                            Explorar grupos
-                        </a>
-
                     </section>
-
-
-                    <!-- COMMUNITY INFORMATION -->
-
-                    <section class="community__information">
-
-                        <h2 class="community__information-title">
-                            Sobre la comunidad
-                        </h2>
-
-                        <p class="community__information-description">
-                            Un espacio para compartir experiencias, descubrir
-                            videojuegos y conectar con otros jugadores.
-                        </p>
-
-                    </section>
-
 
                 </aside>
 
             </div>
+
+            <p class="community__note">
+                Usuarios, reseñas y cifras ficticios, creados con fines académicos.
+            </p>
 
         </div>
 
@@ -810,8 +564,9 @@
 
             <div class="footer__info">
 
-                <a href="../index.html" class="footer__logo">
-                    STEAM
+                <a href="../index.html" class="footer__logo" aria-label="Steam, ir al inicio">
+                    <img src="../assets/images/icons/Steam Logo 1.webp" alt="" class="footer__logo-image" width="32" height="32">
+                    <span>STEAM</span>
                 </a>
 
                 <p class="footer__description">
@@ -820,47 +575,37 @@
 
             </div>
 
-
             <nav class="footer__nav" aria-label="Navegacion del pie de pagina">
 
-                <a href="../index.html" class="footer__link">
-                    Inicio
-                </a>
+                <a href="../index.html" class="footer__link">Inicio</a>
 
-                <a href="store.html" class="footer__link">
-                    Tienda
-                </a>
+                <a href="store.html" class="footer__link">Tienda</a>
 
-                <a href="library.html" class="footer__link">
-                    Biblioteca
-                </a>
+                <a href="community.html" class="footer__link">Comunidad</a>
 
-                <a href="profile.html" class="footer__link">
-                    Perfil
-                </a>
+                <a href="library.html" class="footer__link">Biblioteca</a>
 
-                <a href="contact.html" class="footer__link">
-                    Contacto
-                </a>
+                <a href="profile.html" class="footer__link">Mi perfil</a>
+
+                <a href="cart.html" class="footer__link">Carrito</a>
 
             </nav>
 
         </div>
 
-
         <div class="footer__copyright">
 
-            <p>
-                &copy; 2026 Steam. Todos los derechos reservados.
-            </p>
+            <p>&copy; 2026 Steam. Todos los derechos reservados.</p>
 
         </div>
 
     </footer>
 
-
-    <!-- JavaScript: gestionar publicaciones, comentarios, reacciones, amigos y grupos. -->
+    <!-- JavaScript (a cargo del compañero):
+         Al iniciar sesion, agregar el atributo hidden a todo [data-auth-guest]
+         y quitarlo de todo [data-auth-user]. Al cerrar sesion, hacer lo contrario.
+         Formulario [data-share-form]: validar que haya juego, texto y, si el tipo es "resena", recomendacion.
+    -->
 
 </body>
 </html>
-
