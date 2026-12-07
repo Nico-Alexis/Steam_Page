@@ -1,0 +1,127 @@
+/*===== AVATAR =====*/
+.avatar {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 3px;
+    color: var(--color-text-white);
+    font-size: var(--font-size-large);
+    font-weight: 700;
+}
+
+.avatar--small {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-text-light);
+    font-size: var(--font-size-medium);
+}
+
+.avatar--large {
+    width: 128px;
+    height: 128px;
+    border: 3px solid var(--color-secondary);
+    font-size: var(--font-size-xxl);
+}
+
+/* Estado del amigo: el borde del avatar cambia de color. */
+.avatar--online {
+    border-color: var(--color-info);
+}
+
+.avatar--ingame {
+    border-color: var(--color-success);
+}
+
+/* Colores de avatar: se asignan por usuario mientras no existan fotos. */
+.avatar--blue {
+    background: linear-gradient(135deg, #1a9fff, #1b2838);
+}
+
+.avatar--green {
+    background: linear-gradient(135deg, #75b022, #1b3a1f);
+}
+
+.avatar--orange {
+    background: linear-gradient(135deg, #e67e22, #4a2410);
+}
+
+.avatar--purple {
+    background: linear-gradient(135deg, #8e44ad, #2a1840);
+}
+
+/*===== AMIGO (fila de una lista de amigos) =====*/
+.friend {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-medium);
+    padding: 10px var(--spacing-medium);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color var(--transition-fast);
+}
+
+.friend:first-child {
+    border-top: 0;
+}
+
+.friend:hover {
+    background-color: var(--color-background-hover);
+}
+
+.friend__info {
+    min-width: 0;
+}
+
+.friend__name {
+    color: var(--color-text-white);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.friend__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-light);
+    font-size: var(--font-size-small);
+}
+
+.friend__status::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--border-radius-round);
+    background-color: currentColor;
+}
+
+.friend__status--online {
+    color: var(--color-info);
+}
+
+.friend__status--online::before {
+    animation: friend-pulse 2s ease-out infinite;
+}
+
+.friend__status--ingame {
+    color: var(--color-success);
+}
+
+@keyframes friend-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 192, 244, 0.6);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 6px rgba(102, 192, 244, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .friend__status--online::before {
+        animation: none;
+    }
+}

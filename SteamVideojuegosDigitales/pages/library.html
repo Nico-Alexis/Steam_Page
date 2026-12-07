@@ -2,13 +2,14 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Steam | Mi Biblioteca</title>
+    <title>Steam | Biblioteca</title>
 
-    <meta name="description" content="Consulta y organiza tu biblioteca personal de videojuegos.">
+    <meta name="description" content="Consulta los videojuegos que adquiriste con tu cuenta de Steam.">
+    <meta name="author" content="Steam">
+    <meta name="robots" content="noindex, follow">
 
     <link rel="icon" href="../assets/images/icons/Steam Logo 1.webp"
         type="image/webp">
@@ -18,7 +19,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/styles.css">
-
 </head>
 
 <body>
@@ -70,120 +70,35 @@
     </header>
 
 
+
     <!-- MAIN -->
 
     <main class="library">
 
-        <div class="library__container">
+        <!-- Caso base: la biblioteca queda oculta y se piden login o registro. -->
 
+        <div class="library__gate" data-auth-guest>
 
-            <!-- LIBRARY HEADER -->
+            <section class="panel" aria-labelledby="library-gate-title">
 
-            <section class="library__header">
+                <header class="panel__header">
+                    <h1 class="panel__title" id="library-gate-title">Tu biblioteca</h1>
+                </header>
 
-                <div class="library__heading">
+                <div class="panel__body">
 
-                    <span class="library__eyebrow">
-                        TU COLECCION PERSONAL
-                    </span>
+                    <div class="auth-prompt">
 
-                    <h1 class="library__title">
-                        Mi biblioteca
-                    </h1>
+                        <h2 class="auth-prompt__title">Inicia sesión para ver tus juegos</h2>
 
-                    <p class="library__description">
-                        Todos tus videojuegos en un solo lugar. Organiza tu coleccion
-                        y encuentra tu proxima aventura.
-                    </p>
+                        <p class="auth-prompt__text">
+                            La biblioteca reúne los videojuegos que compraste con tu cuenta.
+                        </p>
 
-                </div>
-
-
-                <div class="library__statistics">
-
-                    <span class="library__statistics-number">
-                        6
-                    </span>
-
-                    <span class="library__statistics-label">
-                        Videojuegos en tu biblioteca
-                    </span>
-
-                </div>
-
-            </section>
-
-
-            <!-- LIBRARY CONTROLS -->
-
-            <section class="library__controls" aria-label="Controles de biblioteca">
-
-
-                <div class="library__search">
-
-                    <label for="library-search" class="library__search-label">
-                        Buscar videojuegos
-                    </label>
-
-                    <input
-                        type="search"
-                        id="library-search"
-                        class="library__search-input"
-                        placeholder="Buscar en mi biblioteca..."
-                        autocomplete="off"
-                        data-library-search>
-
-                </div>
-
-
-                <div class="library__filters">
-
-                    <div class="library__filter">
-
-                        <label for="library-category" class="library__filter-label">
-                            Categoria
-                        </label>
-
-                        <select
-                            id="library-category"
-                            class="library__select"
-                            data-library-filter="category">
-
-                            <option value="all">Todas las categorias</option>
-
-                            <option value="rpg">RPG</option>
-
-                            <option value="action">Accion</option>
-
-                            <option value="adventure">Aventura</option>
-
-                            <option value="simulation">Simulacion</option>
-
-                            <option value="indie">Indie</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="library__filter">
-
-                        <label for="library-sort" class="library__filter-label">
-                            Ordenar por
-                        </label>
-
-                        <select
-                            id="library-sort"
-                            class="library__select"
-                            data-library-sort>
-
-                            <option value="name">Nombre</option>
-
-                            <option value="recent">Agregados recientemente</option>
-
-                            <option value="hours">Horas jugadas</option>
-
-                        </select>
+                        <div class="auth-prompt__actions">
+                            <a href="login.html" class="button auth-prompt__button">Iniciar sesión</a>
+                            <a href="register.html" class="button button--secondary auth-prompt__button">Registrarse</a>
+                        </div>
 
                     </div>
 
@@ -191,537 +106,192 @@
 
             </section>
 
+        </div>
 
-            <!-- LIBRARY CONTENT -->
 
-            <section class="library__content">
+        <!-- Caso con usuario: oculto hasta que JavaScript quite el atributo hidden. -->
 
-                <div class="library__section-header">
+        <div class="library__app" data-auth-user hidden>
 
-                    <h2 class="library__section-title">
-                        Todos los videojuegos
-                    </h2>
+            <!-- BARRA LATERAL -->
 
-                    <span class="library__count" data-library-count>
-                        6 videojuegos
-                    </span>
+            <aside class="library__sidebar" aria-label="Lista de juegos">
+
+                <div class="library__sidebar-inner">
+
+                    <div class="library__sidebar-header">
+                        <h2 class="library__sidebar-title">Juegos</h2>
+                        <span class="library__sidebar-count" data-library-count>(8)</span>
+                    </div>
+
+                    <ul class="library__list">
+
+                                <li>
+                                    <a href="#game-library-bioshock-remastered" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/409710/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">BioShock Remastered</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-counter-strike-2" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Counter-Strike 2</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-cyberpunk-2077" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Cyberpunk 2077</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-far-cry-3" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/220240/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Far Cry 3</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-grand-theft-auto-v" class="library__item">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Grand Theft Auto V</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-left-4-dead-2" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Left 4 Dead 2</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-mortal-kombat-1" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1971870/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">Mortal Kombat 1</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#game-library-the-last-of-us-part-ii-remastered" class="library__item">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg" alt="" class="library__item-image" width="32" height="32" loading="lazy">
+                                        <span class="library__item-name">The Last of Us Part II Remastered</span>
+                                    </a>
+                                </li>
+                    </ul>
 
                 </div>
 
+            </aside>
+
+
+            <!-- CONTENIDO -->
+
+            <section class="library__content" aria-labelledby="library-title">
+
+                <nav class="library__breadcrumb" aria-label="Ruta de navegación">
+                    <a href="../index.html">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Biblioteca</span>
+                </nav>
+
+                <header class="library__header">
+                    <h1 class="library__title" id="library-title">Todos los juegos</h1>
+                    <p class="library__count">8 juegos adquiridos</p>
+                </header>
 
                 <div class="library__grid" data-library-container>
 
-
-                    <!-- GAME 1 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="1091500"
-                        data-category="rpg"
-                        data-game-name="Cyberpunk 2077"
-                        data-hours="15">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-                                alt="Cyberpunk 2077"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--playing">
-                                En progreso
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Cyberpunk 2077
-                                </h3>
-
-                                <span class="library__game-category">
-                                    RPG / Mundo abierto
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    15 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    Agregado recientemente
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="1091500">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Cyberpunk 2077"
-                                    data-action="game-options"
-                                    data-game-id="1091500">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- GAME 2 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="1245620"
-                        data-category="rpg"
-                        data-game-name="Elden Ring"
-                        data-hours="8">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
-                                alt="Elden Ring"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--installed">
-                                Instalado
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Elden Ring
-                                </h3>
-
-                                <span class="library__game-category">
-                                    RPG / Aventura
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    8 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    En tu biblioteca
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="1245620">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Elden Ring"
-                                    data-action="game-options"
-                                    data-game-id="1245620">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- GAME 3 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="413150"
-                        data-category="simulation"
-                        data-game-name="Stardew Valley"
-                        data-hours="25">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg"
-                                alt="Stardew Valley"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--installed">
-                                Instalado
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Stardew Valley
-                                </h3>
-
-                                <span class="library__game-category">
-                                    Simulacion / Indie
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    25 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    En tu biblioteca
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="413150">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Stardew Valley"
-                                    data-action="game-options"
-                                    data-game-id="413150">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- GAME 4 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="367520"
-                        data-category="indie"
-                        data-game-name="Hollow Knight"
-                        data-hours="12">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
-                                alt="Hollow Knight"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--installed">
-                                Instalado
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Hollow Knight
-                                </h3>
-
-                                <span class="library__game-category">
-                                    Indie / Aventura
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    12 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    En tu biblioteca
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="367520">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Hollow Knight"
-                                    data-action="game-options"
-                                    data-game-id="367520">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- GAME 5 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="1145360"
-                        data-category="action"
-                        data-game-name="Hades"
-                        data-hours="6">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg"
-                                alt="Hades"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--installed">
-                                Instalado
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Hades
-                                </h3>
-
-                                <span class="library__game-category">
-                                    Accion / Roguelike
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    6 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    En tu biblioteca
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="1145360">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Hades"
-                                    data-action="game-options"
-                                    data-game-id="1145360">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- GAME 6 -->
-
-                    <article
-                        class="library__game"
-                        data-game-id="1174180"
-                        data-category="adventure"
-                        data-game-name="Red Dead Redemption 2"
-                        data-hours="32">
-
-                        <div class="library__game-image-container">
-
-                            <img
-                                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
-                                alt="Red Dead Redemption 2"
-                                class="library__game-image">
-
-                            <span class="library__game-status library__game-status--playing">
-                                En progreso
-                            </span>
-
-                        </div>
-
-
-                        <div class="library__game-content">
-
-                            <div class="library__game-information">
-
-                                <h3 class="library__game-title">
-                                    Red Dead Redemption 2
-                                </h3>
-
-                                <span class="library__game-category">
-                                    Aventura / Accion
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-details">
-
-                                <span class="library__game-hours">
-                                    32 horas jugadas
-                                </span>
-
-                                <span class="library__game-date">
-                                    En tu biblioteca
-                                </span>
-
-                            </div>
-
-
-                            <div class="library__game-actions">
-
-                                <button
-                                    type="button"
-                                    class="button button--small library__game-button"
-                                    data-action="play-game"
-                                    data-game-id="1174180">
-
-                                    Jugar
-
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="library__game-more"
-                                    aria-label="Mas opciones para Red Dead Redemption 2"
-                                    data-action="game-options"
-                                    data-game-id="1174180">
-
-                                    ...
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                </div>
-
-
-                <!-- EMPTY LIBRARY -->
-
-                <div class="library__empty" hidden data-library-empty>
-
-                    <div class="library__empty-icon">
-                        +
-                    </div>
-
-                    <h3 class="library__empty-title">
-                        Tu biblioteca esta vacia
-                    </h3>
-
-                    <p class="library__empty-description">
-                        Todavia no tienes videojuegos en tu coleccion.
-                        Explora nuestra tienda y encuentra tu proxima aventura.
-                    </p>
-
-                    <a href="store.html" class="button">
-                        Explorar tienda
-                    </a>
-
+                            <article class="game-card game-card--library library__card" id="game-library-bioshock-remastered" data-game-id="bioshock-remastered">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/409710/header.jpg" alt="Portada de BioShock Remastered" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">BioShock Remastered</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-counter-strike-2" data-game-id="counter-strike-2">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Portada de Counter-Strike 2" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Counter-Strike 2</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-cyberpunk-2077" data-game-id="cyberpunk-2077">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Portada de Cyberpunk 2077" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Cyberpunk 2077</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-far-cry-3" data-game-id="far-cry-3">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/220240/header.jpg" alt="Portada de Far Cry 3" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Far Cry 3</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-grand-theft-auto-v" data-game-id="grand-theft-auto-v">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782" alt="Portada de Grand Theft Auto V" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Grand Theft Auto V</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-left-4-dead-2" data-game-id="left-4-dead-2">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg" alt="Portada de Left 4 Dead 2" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Left 4 Dead 2</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-mortal-kombat-1" data-game-id="mortal-kombat-1">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1971870/header.jpg" alt="Portada de Mortal Kombat 1" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">Mortal Kombat 1</h3>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="game-card game-card--library library__card" id="game-library-the-last-of-us-part-ii-remastered" data-game-id="the-last-of-us-part-ii-remastered">
+                                <div class="game-card__body">
+                                    <div class="game-card__image-container">
+                                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg" alt="Portada de The Last of Us Part II Remastered" class="game-card__image" loading="lazy">
+                                    </div>
+                                    <div class="game-card__content">
+                                        <h3 class="game-card__title">The Last of Us Part II Remastered</h3>
+                                    </div>
+                                </div>
+                            </article>
                 </div>
 
             </section>
@@ -776,7 +346,10 @@
 
     </footer>
 
-    <!-- JavaScript: buscar, filtrar, ordenar y gestionar videojuegos. -->
+    <!-- JavaScript (a cargo del compañero):
+         Al iniciar sesion, agregar hidden a todo [data-auth-guest] y quitarlo de todo [data-auth-user]. Al cerrar sesion, hacer lo contrario.
+         Los juegos estan en [data-library-container] como .game-card--library con data-game-id; el contador es [data-library-count].
+    -->
 
 </body>
 </html>
